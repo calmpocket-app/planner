@@ -1,0 +1,3105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#FAF8F5" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#16151A" media="(prefers-color-scheme: dark)">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="CalmPocket">
+<meta name="application-name" content="CalmPocket">
+<meta name="description" content="A calm, one-screen daily focus planner. One to three things a day by your energy, a two-minute start timer, a parking lot for everything else, a tiny wins log and a gentle monthly recap. Works offline.">
+<title>CalmPocket — One-Screen Focus Planner</title>
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="apple-touch-icon" sizes="180x180" href="./icons/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png">
+<style>
+/* ============================================================
+   One-Screen Focus Planner — single-file offline HTML
+   No external fonts, scripts, images or requests.
+   ============================================================ */
+:root{
+  color-scheme: light;
+  --bg: #FAF8F5;
+  --surface: #FFFFFF;
+  --surface-2: #F3EFE9;
+  --surface-3: #EAE4DA;
+  --line: #E9E2D8;
+  --line-2: #D9D1C4;
+  --ink: #35312B;
+  --ink-2: #6E675D;
+  --ink-3: #9C9488;
+  --sage: #7E9E78;
+  --sage-soft: #E5EFDF;
+  --sage-ink: #4C6A47;
+  --lav: #8B7CC0;
+  --lav-soft: #EEEAF9;
+  --lav-ink: #5D4F9B;
+  --lilac-soft: #F4EBF7;
+  --lilac-ink: #8A5A9E;
+  --peach-soft: #F7EBE1;
+  --peach-ink: #A0663F;
+  --btn-bg: #35312B;
+  --btn-ink: #FAF8F5;
+  --toast-bg: #2E2A25;
+  --toast-ink: #FAF8F5;
+  --toast-act: #C9BDF0;
+  --backdrop: rgba(40,34,28,.34);
+  --shadow-card: 0 1px 2px rgba(70,58,40,.04), 0 10px 28px -12px rgba(80,66,44,.14);
+  --shadow-pop: 0 18px 50px -18px rgba(40,32,20,.35);
+  --blob-1: rgba(203,190,238,.42);
+  --blob-2: rgba(188,216,182,.40);
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    color-scheme: dark;
+    --bg: #16151A;
+    --surface: #212027;
+    --surface-2: #2A2831;
+    --surface-3: #35323E;
+    --line: #34323C;
+    --line-2: #45424F;
+    --ink: #F1EEE8;
+    --ink-2: #B5AFA6;
+    --ink-3: #847F77;
+    --sage: #A3C69C;
+    --sage-soft: #273426;
+    --sage-ink: #C5E1BF;
+    --lav: #B5A6E8;
+    --lav-soft: #2D2940;
+    --lav-ink: #D3CAFB;
+    --lilac-soft: #352840;
+    --lilac-ink: #DFC0EE;
+    --peach-soft: #3A2C22;
+    --peach-ink: #EAC3A3;
+    --btn-bg: #F1EEE8;
+    --btn-ink: #1B1A1F;
+    --toast-bg: #F1EEE8;
+    --toast-ink: #1B1A1F;
+    --toast-act: #5D4F9B;
+    --backdrop: rgba(0,0,0,.55);
+    --shadow-card: 0 1px 2px rgba(0,0,0,.3), 0 10px 28px -12px rgba(0,0,0,.5);
+    --shadow-pop: 0 18px 50px -18px rgba(0,0,0,.65);
+    --blob-1: rgba(110,92,190,.20);
+    --blob-2: rgba(84,126,80,.18);
+  }
+}
+:root[data-theme="dark"]{
+  color-scheme: dark;
+  --bg: #16151A;
+  --surface: #212027;
+  --surface-2: #2A2831;
+  --surface-3: #35323E;
+  --line: #34323C;
+  --line-2: #45424F;
+  --ink: #F1EEE8;
+  --ink-2: #B5AFA6;
+  --ink-3: #847F77;
+  --sage: #A3C69C;
+  --sage-soft: #273426;
+  --sage-ink: #C5E1BF;
+  --lav: #B5A6E8;
+  --lav-soft: #2D2940;
+  --lav-ink: #D3CAFB;
+  --lilac-soft: #352840;
+  --lilac-ink: #DFC0EE;
+  --peach-soft: #3A2C22;
+  --peach-ink: #EAC3A3;
+  --btn-bg: #F1EEE8;
+  --btn-ink: #1B1A1F;
+  --toast-bg: #F1EEE8;
+  --toast-ink: #1B1A1F;
+  --toast-act: #5D4F9B;
+  --backdrop: rgba(0,0,0,.55);
+  --shadow-card: 0 1px 2px rgba(0,0,0,.3), 0 10px 28px -12px rgba(0,0,0,.5);
+  --shadow-pop: 0 18px 50px -18px rgba(0,0,0,.65);
+  --blob-1: rgba(110,92,190,.20);
+  --blob-2: rgba(84,126,80,.18);
+}
+[hidden]{ display:none !important; }
+*, *::before, *::after{ box-sizing: border-box; }
+html{ -webkit-text-size-adjust: 100%; }
+body{
+  margin: 0;
+  min-height: 100vh;
+  min-height: 100dvh;
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--ink);
+  background-color: var(--bg);
+  background-image:
+    radial-gradient(58% 40% at 8% -4%, var(--blob-1), transparent 70%),
+    radial-gradient(52% 36% at 104% 4%, var(--blob-2), transparent 72%);
+  background-attachment: fixed;
+  background-repeat: no-repeat;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+body.lock{ overflow: hidden; }
+button{ -webkit-tap-highlight-color: transparent; }
+:focus-visible{ outline: 2px solid var(--lav); outline-offset: 2px; }
+button:focus:not(:focus-visible){ outline: none; }
+.sr-only{ position:absolute !important; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip: rect(0 0 0 0); white-space:nowrap; border:0; }
+
+/* ---------- shell ---------- */
+.app{
+  position: relative;
+  max-width: 480px;
+  margin: 0 auto;
+  padding: 0 20px calc(28px + env(safe-area-inset-bottom));
+}
+.topbar{
+  display: flex; align-items: center; justify-content: space-between;
+  padding-top: calc(14px + env(safe-area-inset-top));
+  padding-bottom: 4px;
+}
+.brand{ display: flex; align-items: center; gap: 10px; }
+.brand-mark{
+  width: 38px; height: 38px; border-radius: 13px;
+  background: var(--sage-soft); color: var(--sage-ink);
+  display: grid; place-items: center;
+}
+.brand-mark svg{ width: 22px; height: 22px; }
+.brand-name{ font-size: 15px; font-weight: 700; letter-spacing: -0.01em; line-height: 1.2; }
+.brand-sub{ font-size: 11.5px; color: var(--ink-3); line-height: 1.25; }
+.icon-btn{
+  width: 44px; height: 44px; border-radius: 50%;
+  border: 1px solid var(--line); background: var(--surface); color: var(--ink-2);
+  display: grid; place-items: center; cursor: pointer; padding: 0;
+  transition: transform .12s;
+}
+.icon-btn svg{ width: 20px; height: 20px; }
+.icon-btn:active{ transform: scale(.95); }
+
+.hero{ padding: 13px 2px 13px; }
+.eyebrow{
+  margin: 0 0 5px; font-size: 11.5px; font-weight: 600;
+  letter-spacing: .14em; text-transform: uppercase; color: var(--ink-3);
+}
+.greeting{ margin: 0; font-size: 25px; line-height: 1.18; font-weight: 700; letter-spacing: -0.025em; }
+.tagline{ margin: 6px 0 0; font-size: 13.5px; color: var(--ink-2); }
+
+.sec-head{ display: flex; align-items: center; justify-content: space-between; margin: 0 2px 8px; }
+.sec-head h2{
+  margin: 0; font-size: 12px; font-weight: 700;
+  letter-spacing: .14em; text-transform: uppercase; color: var(--ink-3);
+}
+.sec-chip{
+  font-size: 12px; font-weight: 600; color: var(--ink-3);
+  background: var(--surface-2); padding: 4px 11px; border-radius: 999px;
+}
+
+/* ---------- today slots ---------- */
+.slots{ list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+.slot-card{
+  position: relative;
+  background: var(--surface); border: 1px solid var(--line); border-radius: 22px;
+  padding: 13px 14px 6px; box-shadow: var(--shadow-card);
+}
+.task-top{ display: flex; align-items: flex-start; gap: 12px; }
+.slot-num{
+  flex: 0 0 auto; width: 29px; height: 29px; border-radius: 50%;
+  display: grid; place-items: center;
+  font-size: 12.5px; font-weight: 700;
+  background: var(--sage-soft); color: var(--sage-ink);
+}
+.slot-card[data-slot="2"] .slot-num{ background: var(--lav-soft); color: var(--lav-ink); }
+.slot-card[data-slot="3"] .slot-num{ background: var(--lilac-soft); color: var(--lilac-ink); }
+.task-main{ flex: 1; min-width: 0; padding-top: 2px; }
+.task-text{
+  margin: 0; font-size: 16px; font-weight: 600; line-height: 1.38;
+  letter-spacing: -0.01em; overflow-wrap: anywhere;
+}
+.task-step{
+  margin: 5px 0 0; font-size: 13px; line-height: 1.4; color: var(--ink-2);
+  display: flex; gap: 5px; align-items: flex-start;
+}
+.task-step svg{ flex: 0 0 auto; width: 14px; height: 14px; margin-top: 2.5px; color: var(--ink-3); }
+.check{
+  flex: 0 0 auto; width: 44px; height: 44px; margin: -6px -6px 0 0;
+  border: 0; border-radius: 50%; background: transparent; color: var(--ink-3);
+  display: grid; place-items: center; cursor: pointer;
+}
+.check .ring{
+  width: 28px; height: 28px; border-radius: 50%;
+  border: 2px solid var(--line-2);
+  display: grid; place-items: center;
+  transition: background .18s, border-color .18s, transform .18s;
+}
+.check .ring svg{ width: 15px; height: 15px; opacity: 0; transform: scale(.6); transition: opacity .18s, transform .18s; }
+.check:hover .ring{ border-color: var(--sage); }
+.check:active .ring{ transform: scale(.9); }
+.check.just-done .ring{
+  background: var(--sage); border-color: var(--sage); color: #fff;
+  animation: pop .45s cubic-bezier(.34,1.56,.64,1);
+}
+.check.just-done .ring svg{ opacity: 1; transform: none; }
+
+.task-meta{ display: flex; align-items: center; gap: 4px; margin: 3px 0 0 41px; }
+.pill{
+  display: inline-flex; align-items: center; gap: 7px;
+  min-height: 44px; padding: 0 14px; border-radius: 999px;
+  border: 1px solid transparent; background: var(--lav-soft); color: var(--lav-ink);
+  font-size: 13.5px; font-weight: 600; font-family: inherit; cursor: pointer;
+  transition: transform .12s, background .18s;
+}
+.pill svg{ width: 15px; height: 15px; }
+.pill:active{ transform: scale(.97); }
+.pill.is-active{ background: var(--sage-soft); color: var(--sage-ink); }
+.ghost-mini{
+  min-height: 44px; padding: 0 12px; margin-left: auto;
+  border: 0; border-radius: 999px; background: transparent;
+  color: var(--ink-3); font-size: 13px; font-family: inherit; cursor: pointer;
+}
+.ghost-mini:hover{ color: var(--ink-2); }
+
+/* timer panel */
+.timer-panel{
+  position: relative;
+  margin: 4px 0 4px 42px; padding: 12px 14px;
+  background: var(--surface-2); border-radius: 16px;
+}
+.timer-top{ display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.timer-time{
+  font-size: 30px; font-weight: 700; line-height: 1; letter-spacing: .01em;
+  font-variant-numeric: tabular-nums; color: var(--ink);
+}
+.timer-ctl{ display: flex; gap: 6px; flex-wrap: wrap; justify-content: flex-end; }
+.tbtn{
+  min-height: 44px; padding: 0 14px; border-radius: 12px;
+  border: 1px solid var(--line-2); background: var(--surface); color: var(--ink-2);
+  font-size: 13px; font-weight: 600; font-family: inherit; cursor: pointer;
+}
+.tbtn.solid{ background: var(--btn-bg); color: var(--btn-ink); border-color: transparent; }
+.tbtn.quiet{ background: transparent; border-color: transparent; color: var(--ink-3); padding: 0 10px; }
+.timer-bar{ height: 6px; border-radius: 999px; background: var(--surface-3); margin: 11px 0 8px; overflow: hidden; }
+.timer-bar span{
+  display: block; height: 100%; border-radius: 999px;
+  background: linear-gradient(90deg, var(--sage), var(--lav));
+  transition: width .25s linear;
+}
+.timer-bottom{ display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.timer-chips{ display: flex; gap: 6px; }
+.chip{
+  min-height: 44px; padding: 0 13px; border-radius: 999px;
+  border: 1px solid var(--line-2); background: transparent; color: var(--ink-2);
+  font-size: 12.5px; font-weight: 600; font-family: inherit; cursor: pointer;
+}
+.chip.is-on{ background: var(--sage-soft); border-color: transparent; color: var(--sage-ink); }
+.timer-msg{ margin: 2px 0 0; font-size: 12px; color: var(--ink-3); flex: 1 1 100%; }
+
+.timer-panel.is-done{ background: var(--sage-soft); }
+.timer-done-row{ display: flex; align-items: center; gap: 10px; }
+.tc-badge{
+  flex: 0 0 auto; width: 34px; height: 34px; border-radius: 50%;
+  background: var(--sage); color: #fff; display: grid; place-items: center;
+  animation: pop .5s cubic-bezier(.34,1.56,.64,1);
+}
+.tc-badge svg{ width: 17px; height: 17px; }
+.timer-done-title{ margin: 0; font-size: 14.5px; font-weight: 700; color: var(--sage-ink); }
+.timer-done-sub{ margin: 1px 0 0; font-size: 12.5px; color: var(--ink-2); }
+.timer-panel.is-done .timer-ctl{ display: grid; grid-template-columns: 1fr 1fr; justify-content: stretch; margin-top: 10px; }
+.timer-panel.is-done .tbtn{ background: var(--surface); }
+.timer-panel.is-done .tbtn.solid{ grid-column: 1 / -1; background: var(--btn-bg); color: var(--btn-ink); border-color: transparent; }
+
+/* empty slot + composer */
+.slot-add{
+  width: 100%; min-height: 66px; display: flex; align-items: center; gap: 12px;
+  padding: 12px 15px; text-align: left;
+  background: transparent; border: 1.5px dashed var(--line-2); border-radius: 22px;
+  color: var(--ink-3); font-family: inherit; font-size: 15px; cursor: pointer;
+  transition: border-color .18s;
+}
+.slot-add:hover{ border-color: var(--sage); }
+.slot-num.ghost{ background: var(--surface-2); color: var(--ink-3); }
+.slot-placeholder{ flex: 1; }
+.plus{
+  flex: 0 0 auto; width: 32px; height: 32px; border-radius: 50%;
+  background: var(--surface-2); color: var(--ink-3); display: grid; place-items: center;
+}
+.plus svg{ width: 16px; height: 16px; }
+.slot-empty.is-open{
+  background: var(--surface); border: 1px solid var(--line); border-radius: 22px;
+  padding: 15px; box-shadow: var(--shadow-card);
+}
+.composer{ display: flex; flex-direction: column; gap: 8px; }
+.composer-head{ display: flex; align-items: center; gap: 10px; margin-bottom: 2px; }
+.composer-title{ font-size: 14.5px; font-weight: 700; letter-spacing: -0.01em; }
+.inp{
+  width: 100%; min-height: 48px; padding: 0 14px;
+  border-radius: 14px; border: 1px solid var(--line-2);
+  background: var(--surface); color: var(--ink);
+  font-size: 16px; font-family: inherit; line-height: 1.3; outline: none;
+  transition: border-color .15s, box-shadow .15s;
+}
+.inp::placeholder{ color: var(--ink-3); opacity: .9; }
+.inp:focus{ border-color: var(--lav); box-shadow: 0 0 0 3px var(--lav-soft); }
+.composer-actions{ display: flex; gap: 8px; margin-top: 4px; }
+.btn{
+  min-height: 48px; padding: 0 18px; border-radius: 14px;
+  border: 1px solid transparent; font-size: 14.5px; font-weight: 700; font-family: inherit;
+  cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  transition: transform .12s, opacity .15s; text-decoration: none;
+}
+.btn:active{ transform: scale(.98); }
+.btn.primary{ background: var(--btn-bg); color: var(--btn-ink); }
+.btn.soft{ background: var(--lav-soft); color: var(--lav-ink); }
+.btn.ghost{ background: transparent; color: var(--ink-2); border-color: var(--line-2); }
+.btn.sm{ min-height: 44px; padding: 0 14px; font-size: 13.5px; border-radius: 12px; }
+.btn.wide{ width: 100%; }
+
+/* done list */
+.done-block{ margin-top: 4px; padding: 10px 4px 0; }
+.done-head{
+  margin: 0 0 2px; font-size: 11.5px; font-weight: 700;
+  letter-spacing: .12em; text-transform: uppercase; color: var(--ink-3);
+}
+.done-list{ list-style: none; margin: 0; padding: 0; }
+.done-row{
+  position: relative; display: flex; align-items: center; gap: 10px;
+  min-height: 44px; padding: 2px 0;
+}
+.done-check{
+  flex: 0 0 auto; width: 22px; height: 22px; border-radius: 50%;
+  background: var(--sage); color: #fff; display: grid; place-items: center;
+}
+.done-check svg{ width: 12px; height: 12px; }
+.done-text{
+  flex: 1; min-width: 0; font-size: 14px; color: var(--ink-3);
+  text-decoration: line-through; text-decoration-color: var(--line-2);
+  overflow-wrap: anywhere;
+}
+
+/* full note + banners */
+.full-note{
+  margin-top: 10px; padding: 10px 12px 10px 14px; border-radius: 18px;
+  background: var(--surface); border: 1px solid var(--line);
+  display: flex; flex-direction: column; align-items: flex-start; gap: 5px;
+}
+.full-note p{ margin: 0; font-size: 13px; color: var(--ink-2); }
+.full-note strong{ color: var(--ink); font-weight: 700; }
+.full-note .btn{ min-height: 44px; padding: 0 14px; font-size: 13px; border-radius: 999px; }
+.full-note svg{ width: 15px; height: 15px; }
+.sample-bar{
+  margin: 0 0 8px; display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  font-size: 12.5px; color: var(--ink-3);
+}
+.sample-bar > span{ padding-left: 2px; white-space: nowrap; }
+.sample-bar .mini-pill{ white-space: nowrap; background: transparent; color: var(--ink-2); border-color: var(--line-2); }
+.mini-pill{
+  min-height: 44px; padding: 0 14px; border-radius: 999px;
+  border: 1px solid var(--line-2); background: var(--surface); color: var(--ink-2);
+  font-size: 12.5px; font-weight: 600; font-family: inherit; cursor: pointer;
+}
+.pending-bar{
+  margin: 0 0 10px; display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  padding: 6px 6px 6px 14px; border-radius: 16px;
+  background: var(--lav-soft); color: var(--lav-ink); font-size: 13px; font-weight: 600;
+}
+.pending-bar .mini-pill{ background: var(--surface); border-color: transparent; color: var(--lav-ink); }
+
+/* ---------- parking lot ---------- */
+.parking{ margin-top: 16px; }
+.park-toggle{
+  width: 100%; min-height: 66px; display: flex; align-items: center; gap: 12px;
+  padding: 12px 14px; text-align: left; cursor: pointer; font-family: inherit; color: var(--ink);
+  background: var(--surface); border: 1px solid var(--line); border-radius: 22px;
+  box-shadow: var(--shadow-card);
+}
+.park-ico{
+  flex: 0 0 auto; width: 38px; height: 38px; border-radius: 13px;
+  background: var(--lav-soft); color: var(--lav-ink); display: grid; place-items: center;
+}
+.park-ico svg{ width: 19px; height: 19px; }
+.park-titles{ flex: 1; display: flex; flex-direction: column; min-width: 0; }
+.park-label{ font-size: 15px; font-weight: 700; letter-spacing: -0.01em; }
+.park-sub{ font-size: 12px; color: var(--ink-3); }
+.park-count{
+  min-width: 26px; height: 26px; padding: 0 8px; border-radius: 999px;
+  background: var(--lav-soft); color: var(--lav-ink);
+  font-size: 12px; font-weight: 700; display: grid; place-items: center;
+}
+.chev{ color: var(--ink-3); display: grid; place-items: center; transition: transform .2s; }
+.chev svg{ width: 18px; height: 18px; }
+.park-toggle[aria-expanded="true"] .chev{ transform: rotate(180deg); }
+.park-body{
+  margin-top: 8px; padding: 12px 14px 14px;
+  background: var(--surface); border: 1px solid var(--line); border-radius: 22px;
+  box-shadow: var(--shadow-card);
+}
+.park-full-hint{ margin: 0 0 4px; font-size: 12.5px; color: var(--ink-3); }
+.park-list{ list-style: none; margin: 0; padding: 0; }
+.park-item{ display: flex; align-items: center; gap: 8px; border-bottom: 1px solid var(--line); }
+.park-item:last-child{ border-bottom: 0; }
+.park-text{ flex: 1; min-width: 0; padding: 9px 0; font-size: 14.5px; overflow-wrap: anywhere; }
+.park-actions{ display: flex; align-items: center; gap: 2px; }
+.pbtn{
+  min-height: 44px; padding: 0 12px; border-radius: 999px; border: 1px solid transparent;
+  background: var(--sage-soft); color: var(--sage-ink);
+  font-size: 12.5px; font-weight: 700; font-family: inherit; cursor: pointer;
+  display: inline-flex; align-items: center; gap: 5px;
+}
+.pbtn svg{ width: 14px; height: 14px; }
+.pbtn[disabled]{ background: var(--surface-2); color: var(--ink-3); cursor: default; }
+.pbtn.icon-btn-sm{ width: 44px; padding: 0; background: transparent; color: var(--ink-3); justify-content: center; }
+.pbtn.icon-btn-sm svg{ width: 16px; height: 16px; }
+.park-empty{ padding: 10px 0 4px; font-size: 13px; color: var(--ink-3); }
+.park-form{ display: flex; gap: 8px; margin-top: 10px; }
+.park-form .inp{ flex: 1; min-width: 0; }
+.park-hint{ margin: 8px 0 0; font-size: 12px; color: var(--ink-3); }
+
+/* ---------- fresh start + footer ---------- */
+.fresh-row{ margin-top: 16px; }
+.fresh-btn{
+  width: 100%; min-height: 62px; display: flex; align-items: center; gap: 12px;
+  padding: 11px 14px; text-align: left; cursor: pointer; font-family: inherit;
+  background: transparent; border: 1.5px dashed var(--line-2); border-radius: 20px;
+  color: var(--ink-2);
+}
+.fresh-ico{
+  flex: 0 0 auto; width: 36px; height: 36px; border-radius: 50%;
+  background: var(--surface-2); color: var(--ink-2); display: grid; place-items: center;
+}
+.fresh-ico svg{ width: 18px; height: 18px; }
+.fresh-copy{ display: flex; flex-direction: column; }
+.fresh-copy strong{ font-size: 14px; font-weight: 700; color: var(--ink-2); }
+.fresh-copy small{ font-size: 12px; color: var(--ink-3); }
+.privacy-foot{ margin: 18px 0 0; text-align: center; font-size: 12px; color: var(--ink-3); }
+
+/* ---------- overlays ---------- */
+.overlay{
+  position: fixed; inset: 0; z-index: 50; display: flex;
+  background: var(--backdrop);
+  -webkit-backdrop-filter: blur(3px); backdrop-filter: blur(3px);
+}
+.sheet-overlay{ align-items: flex-end; justify-content: center; }
+.sheet{
+  position: relative; width: 100%; max-width: 520px; max-height: 88vh; max-height: 88dvh; overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  background: var(--bg); border-radius: 28px 28px 0 0;
+  padding: 10px 20px calc(22px + env(safe-area-inset-bottom));
+  box-shadow: var(--shadow-pop);
+  animation: sheetUp .28s cubic-bezier(.2,.8,.25,1);
+}
+.sheet:focus, .drawer:focus{ outline: none; }
+.sheet-grab{ width: 40px; height: 4px; border-radius: 999px; background: var(--line-2); margin: 0 auto 12px; }
+.sheet-close{
+  position: absolute; top: 8px; right: 8px; width: 44px; height: 44px;
+  border: 0; border-radius: 50%; background: transparent; color: var(--ink-3);
+  display: grid; place-items: center; cursor: pointer;
+}
+.sheet-close svg{ width: 18px; height: 18px; }
+.sheet-title{ margin: 0 36px 6px 0; font-size: 21px; font-weight: 700; letter-spacing: -0.02em; }
+.sheet-sub{ margin: 0 0 14px; font-size: 13.5px; line-height: 1.5; color: var(--ink-2); }
+.ask-actions{ display: flex; flex-direction: column; gap: 8px; }
+.ask-actions .btn{ width: 100%; }
+@media (min-width: 600px){
+  .sheet-overlay{ align-items: center; padding: 24px; }
+  .sheet{ border-radius: 28px; padding-bottom: 22px; }
+}
+@keyframes sheetUp{ from{ transform: translateY(28px); opacity: .4; } to{ transform: none; opacity: 1; } }
+
+.reset-list{ list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
+.reset-item{
+  background: var(--surface); border: 1px solid var(--line); border-radius: 18px;
+  padding: 12px 12px 12px 14px;
+}
+.ri-text{ margin: 0; font-size: 15px; font-weight: 600; line-height: 1.4; overflow-wrap: anywhere; }
+.ri-step{ margin: 3px 0 0; font-size: 12.5px; color: var(--ink-3); }
+.ri-actions{ display: grid; grid-template-columns: 1.3fr 1.15fr .85fr; gap: 6px; margin-top: 10px; }
+.rbtn{
+  min-height: 44px; padding: 0 6px; border-radius: 12px; border: 1px solid transparent;
+  font-size: 12.5px; font-weight: 700; font-family: inherit; line-height: 1.15; cursor: pointer;
+}
+.rbtn.bring{ background: var(--sage-soft); color: var(--sage-ink); }
+.rbtn.park{ background: var(--lav-soft); color: var(--lav-ink); }
+.rbtn.letgo{ background: transparent; color: var(--ink-3); border-color: var(--line-2); }
+.ri-note{
+  margin: 8px 0 0; padding: 7px 10px; border-radius: 10px;
+  background: var(--peach-soft); color: var(--peach-ink); font-size: 12px;
+}
+.reset-done{ text-align: center; padding: 14px 4px 4px; }
+.reset-badge{
+  width: 54px; height: 54px; border-radius: 50%;
+  background: var(--sage-soft); color: var(--sage-ink);
+  display: inline-grid; place-items: center; margin-bottom: 12px;
+  animation: pop .5s cubic-bezier(.34,1.56,.64,1);
+}
+.reset-badge svg{ width: 26px; height: 26px; }
+.reset-done .sheet-title{ margin: 0 0 4px; }
+.reset-done .sheet-sub{ margin-bottom: 16px; }
+
+/* drawer */
+.drawer-overlay{ justify-content: flex-end; align-items: stretch; }
+.drawer{
+  width: min(370px, 90vw); height: 100%; overflow-y: auto; -webkit-overflow-scrolling: touch;
+  background: var(--bg); border-radius: 24px 0 0 24px; box-shadow: var(--shadow-pop);
+  padding: calc(14px + env(safe-area-inset-top)) 20px calc(24px + env(safe-area-inset-bottom)) 20px;
+  animation: drawerIn .26s cubic-bezier(.2,.8,.25,1);
+}
+@keyframes drawerIn{ from{ transform: translateX(32px); opacity: .5; } to{ transform: none; opacity: 1; } }
+.drawer-head{ display: flex; align-items: center; justify-content: space-between; margin-bottom: 6px; }
+.drawer-head h2{ margin: 0; font-size: 19px; font-weight: 700; letter-spacing: -0.02em; }
+.d-sec{ padding: 16px 0; border-top: 1px solid var(--line); }
+.d-sec:first-of-type{ border-top: 0; }
+.d-sec h3{ margin: 0 0 8px; font-size: 13.5px; font-weight: 700; color: var(--ink); }
+.d-help{ margin: 0 0 10px; font-size: 12.5px; line-height: 1.5; color: var(--ink-2); }
+.seg{ display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; padding: 4px; border-radius: 14px; background: var(--surface-2); }
+.seg button{
+  min-height: 44px; border: 0; border-radius: 11px; background: transparent;
+  color: var(--ink-2); font-size: 13px; font-weight: 700; font-family: inherit; cursor: pointer;
+}
+.seg button.is-on{ background: var(--surface); color: var(--ink); box-shadow: 0 1px 3px rgba(0,0,0,.08); }
+.d-btns{ display: flex; flex-direction: column; gap: 8px; }
+.d-btns .btn{ width: 100%; }
+.d-status{ margin: 8px 0 0; font-size: 12.5px; color: var(--sage-ink); }
+.d-status:empty{ display: none; }
+.tips{ margin: 0; padding-left: 18px; font-size: 13px; line-height: 1.65; color: var(--ink-2); }
+.tips strong{ color: var(--ink); }
+.inline-confirm{ margin-top: 8px; padding: 12px; border-radius: 14px; background: var(--surface-2); }
+.inline-confirm p{ margin: 0 0 10px; font-size: 13px; color: var(--ink); }
+.inline-actions{ display: flex; gap: 8px; }
+.inline-actions .btn{ flex: 1; }
+.drawer-foot{
+  margin: 14px 0 0; padding-top: 14px; border-top: 1px solid var(--line);
+  font-size: 11.5px; line-height: 1.6; color: var(--ink-3); text-align: center;
+}
+
+/* toast */
+.toast{
+  position: fixed; left: 50%; bottom: calc(18px + env(safe-area-inset-bottom)); z-index: 90;
+  transform: translate(-50%, 10px);
+  display: flex; align-items: center; gap: 2px;
+  width: max-content; max-width: calc(100vw - 28px); min-height: 52px; padding: 4px 6px 4px 16px;
+  border-radius: 16px; background: var(--toast-bg); color: var(--toast-ink);
+  font-size: 13.5px; font-weight: 500;
+  box-shadow: 0 12px 32px -10px rgba(0,0,0,.4);
+  opacity: 0; pointer-events: none; transition: opacity .2s, transform .2s;
+}
+.toast.show{ opacity: 1; transform: translate(-50%, 0); pointer-events: auto; }
+.toast.toast-top{ bottom: auto; top: calc(16px + env(safe-area-inset-top)); transform: translate(-50%, -10px); }
+.toast.toast-top.show{ transform: translate(-50%, 0); }
+.toast > span{ padding: 8px 4px 8px 0; min-width: 0; }
+.toast-act{
+  min-height: 44px; padding: 0 12px; border: 0; border-radius: 11px; background: transparent;
+  color: var(--toast-act); font-size: 13.5px; font-weight: 700; font-family: inherit; cursor: pointer;
+  white-space: nowrap;
+}
+
+/* sparkles + pop */
+.spark{
+  position: absolute; left: 50%; top: 50%; width: 7px; height: 7px; border-radius: 50%;
+  pointer-events: none; z-index: 5; opacity: 0;
+  animation: spark 900ms cubic-bezier(.2,.7,.3,1) forwards;
+}
+@keyframes spark{
+  0%{ transform: translate(-50%, -50%) scale(.3); opacity: 0; }
+  15%{ opacity: 1; }
+  100%{ transform: translate(calc(-50% + var(--dx, 0px)), calc(-50% + var(--dy, -30px))) scale(1); opacity: 0; }
+}
+@keyframes pop{
+  0%{ transform: scale(.5); }
+  60%{ transform: scale(1.18); }
+  100%{ transform: scale(1); }
+}
+
+/* ============================================================
+   v2 additions — Energy battery, Must-do anchor, Tiny Wins,
+   Monthly Recap, gentle cheer
+   ============================================================ */
+:root{
+  --amber: #D9A441;
+  --amber-soft: #F8EED6;
+  --amber-ink: #8A6320;
+  --amber-line: #E4CC96;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --amber: #E3BC73;
+    --amber-soft: #3B3220;
+    --amber-ink: #F0D8A5;
+    --amber-line: #5A4A2C;
+  }
+}
+:root[data-theme="dark"]{
+  --amber: #E3BC73;
+  --amber-soft: #3B3220;
+  --amber-ink: #F0D8A5;
+  --amber-line: #5A4A2C;
+}
+
+/* Energy battery pills */
+.energy{ margin: 0 0 12px; display: flex; flex-direction: column; align-items: center; gap: 5px; }
+.energy-seg{
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; padding: 4px;
+  border-radius: 999px; background: var(--surface-2); width: 100%; max-width: 340px;
+}
+.energy-seg button{
+  min-height: 44px; border: 0; border-radius: 999px; background: transparent;
+  color: var(--ink-2); font-family: inherit; font-size: 13px; font-weight: 700; cursor: pointer;
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px; padding: 0 6px;
+  transition: background .18s, color .18s;
+}
+.energy-dots{ display: inline-flex; gap: 2px; align-items: center; }
+.energy-dots i{ width: 5px; height: 5px; border-radius: 50%; background: currentColor; opacity: .28; display: block; }
+.energy-dots i.on{ opacity: 1; }
+.energy-seg button[data-energy="low"].is-on{ background: var(--peach-soft); color: var(--peach-ink); }
+.energy-seg button[data-energy="okay"].is-on{ background: var(--lav-soft); color: var(--lav-ink); }
+.energy-seg button[data-energy="high"].is-on{ background: var(--sage-soft); color: var(--sage-ink); }
+.energy-note{ margin: 0; font-size: 12px; color: var(--ink-3); text-align: center; }
+
+/* Must-do anchor pin */
+.task-meta{ flex-wrap: wrap; row-gap: 0; }
+.task-meta .pill{ padding: 0 12px; font-size: 13px; gap: 6px; }
+.task-meta .ghost-mini{ padding: 0 10px; font-size: 12.5px; }
+.pin-pill{
+  display: inline-flex; align-items: center; gap: 5px; min-height: 44px; padding: 0 10px;
+  border-radius: 999px; border: 1px solid transparent; background: transparent;
+  color: var(--ink-3); font-size: 12.5px; font-weight: 600; font-family: inherit; cursor: pointer;
+  transition: background .18s, color .18s;
+}
+.pin-pill svg{ width: 15px; height: 15px; }
+.pin-pill:hover{ color: var(--amber-ink); }
+.pin-pill.is-on{ background: var(--amber-soft); color: var(--amber-ink); }
+.pin-pill.is-on svg{ fill: currentColor; }
+.pin-pill:active{ transform: scale(.97); }
+.slot-card.is-must{
+  border-color: var(--amber-line);
+  background: linear-gradient(180deg, var(--amber-soft) 0%, var(--surface) 58%);
+  box-shadow: 0 1px 2px rgba(70,58,40,.05), 0 10px 28px -12px rgba(120,90,30,.20);
+}
+.must-flag{
+  display: inline-flex; align-items: center; gap: 4px; margin: 0 0 5px; padding: 2px 9px 2px 7px;
+  border-radius: 999px; background: var(--amber-soft); color: var(--amber-ink);
+  font-size: 10.5px; font-weight: 800; letter-spacing: .09em; text-transform: uppercase;
+}
+.slot-card.is-must .must-flag{ background: var(--surface); box-shadow: inset 0 0 0 1px var(--amber-line); }
+.must-flag svg{ width: 12px; height: 12px; fill: currentColor; }
+
+/* Tiny Wins log */
+.wins{ margin-top: 10px; }
+.wins-ico{ background: var(--amber-soft); color: var(--amber-ink); }
+.wins-count{
+  min-width: 26px; height: 26px; padding: 0 9px; border-radius: 999px;
+  background: var(--amber-soft); color: var(--amber-ink); white-space: nowrap;
+  font-size: 12px; font-weight: 700; display: grid; place-items: center;
+}
+.wins-count.pulse{ animation: winpulse .7s ease; }
+@keyframes winpulse{ 0%{ transform: scale(1); } 35%{ transform: scale(1.22); } 100%{ transform: scale(1); } }
+.wins-body{
+  margin-top: 8px; padding: 13px 14px 14px;
+  background: var(--surface); border: 1px solid var(--line); border-radius: 22px;
+  box-shadow: var(--shadow-card);
+}
+.wins-head{ margin: 0 0 8px; font-size: 12.5px; color: var(--ink-2); }
+.recap-row{ display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 10px; }
+.recap-pill{
+  min-height: 44px; padding: 0 14px; border-radius: 999px; border: 0;
+  background: var(--amber-soft); color: var(--amber-ink);
+  font-size: 12.5px; font-weight: 700; font-family: inherit; cursor: pointer;
+  display: inline-flex; align-items: center; gap: 6px; white-space: nowrap;
+}
+.recap-pill svg{ width: 14px; height: 14px; }
+.recap-pill:active{ transform: scale(.97); }
+.recap-hint{ font-size: 11.5px; color: var(--ink-3); flex: 1; min-width: 120px; }
+.wins-group + .wins-group{ margin-top: 12px; }
+.wins-group-title{
+  margin: 0 0 2px; font-size: 11px; font-weight: 800; letter-spacing: .1em;
+  text-transform: uppercase; color: var(--ink-3);
+}
+.wins-list{ list-style: none; margin: 0; padding: 0; }
+.win-row{ display: flex; align-items: flex-start; gap: 9px; min-height: 44px; padding: 7px 0; border-bottom: 1px solid var(--line); }
+.wins-list .win-row:last-child{ border-bottom: 0; }
+.win-ico{
+  flex: 0 0 auto; width: 22px; height: 22px; border-radius: 50%; margin-top: 2px;
+  background: var(--sage-soft); color: var(--sage-ink); display: grid; place-items: center;
+}
+.win-ico svg{ width: 12px; height: 12px; }
+.win-ico.must{ background: var(--amber-soft); color: var(--amber-ink); }
+.win-main{ flex: 1; min-width: 0; }
+.win-text{ margin: 0; font-size: 14px; font-weight: 600; line-height: 1.4; overflow-wrap: anywhere; }
+.win-step{ margin: 1px 0 0; font-size: 12px; color: var(--ink-3); overflow-wrap: anywhere; }
+.win-meta{ display: flex; align-items: center; gap: 6px; flex-wrap: wrap; margin: 3px 0 0; font-size: 11px; color: var(--ink-3); }
+.win-tag{
+  font-size: 10px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase;
+  padding: 2px 7px; border-radius: 999px; background: var(--surface-2); color: var(--ink-2);
+}
+.win-tag.must{ background: var(--amber-soft); color: var(--amber-ink); }
+.win-tag.bonus{ background: var(--lav-soft); color: var(--lav-ink); }
+.win-del{
+  flex: 0 0 auto; width: 44px; height: 44px; margin: -8px -10px -8px 0;
+  border: 0; border-radius: 50%; background: transparent; color: var(--ink-3);
+  display: grid; place-items: center; cursor: pointer;
+}
+.win-del svg{ width: 14px; height: 14px; }
+.wins-empty{ margin: 2px 0 4px; font-size: 13px; color: var(--ink-3); }
+.wins-form{ display: flex; gap: 8px; margin-top: 12px; }
+.wins-form .inp{ flex: 1; min-width: 0; }
+.wins-chips{ display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+.win-chip{
+  min-height: 44px; padding: 0 13px; border-radius: 999px; border: 1px dashed var(--line-2);
+  background: transparent; color: var(--ink-2); font-size: 12.5px; font-weight: 600;
+  font-family: inherit; cursor: pointer;
+}
+.win-chip:hover{ border-color: var(--sage); color: var(--sage-ink); }
+
+/* Gentle cheer chip (celebration micro-copy) */
+.cheer{
+  position: fixed; left: 50%; bottom: calc(22px + env(safe-area-inset-bottom)); z-index: 80;
+  transform: translate(-50%, 16px) scale(.94);
+  display: flex; align-items: center; gap: 8px; padding: 10px 16px; border-radius: 999px;
+  background: var(--sage-soft); color: var(--sage-ink); font-size: 13.5px; font-weight: 700;
+  box-shadow: 0 10px 28px -12px rgba(40,60,30,.35); max-width: calc(100vw - 32px);
+  opacity: 0; pointer-events: none; transition: opacity .22s, transform .28s cubic-bezier(.34,1.56,.64,1);
+}
+.cheer.show{ opacity: 1; transform: translate(-50%, 0) scale(1); }
+.cheer-star{ display: grid; place-items: center; }
+.cheer-star svg{ width: 16px; height: 16px; display: block; }
+.cheer-dot{
+  position: absolute; width: 5px; height: 5px; border-radius: 50%; opacity: 0; pointer-events: none;
+  animation: cheerDot 850ms ease-out forwards;
+}
+@keyframes cheerDot{
+  0%{ transform: translate(-50%, -50%) scale(.6); opacity: .9; }
+  100%{ transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) scale(1); opacity: 0; }
+}
+
+/* Gentle reset: pinned must-do item */
+.reset-item.is-must{ border-color: var(--amber-line); background: linear-gradient(180deg, var(--amber-soft), var(--surface) 62%); }
+.ri-confirm-q{ margin: 8px 0 0; font-size: 13px; font-weight: 700; color: var(--amber-ink); line-height: 1.4; }
+.ri-actions.confirm{ grid-template-columns: 1.25fr 1.25fr .7fr; }
+
+/* Monthly Recap sheet */
+.recap-sheet{
+  background:
+    radial-gradient(120% 70% at 0% 0%, var(--lav-soft) 0%, transparent 60%),
+    radial-gradient(120% 70% at 100% 100%, var(--sage-soft) 0%, transparent 58%),
+    var(--bg);
+}
+.recap-kicker{
+  margin: 0 0 4px; font-size: 11px; font-weight: 800; letter-spacing: .14em;
+  text-transform: uppercase; color: var(--ink-3);
+}
+.recap-nav{ display: flex; align-items: center; gap: 8px; margin: 0 44px 10px 0; }
+.recap-arrow{
+  flex: 0 0 auto; width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--line);
+  background: var(--surface); color: var(--ink-2); display: grid; place-items: center; cursor: pointer;
+}
+.recap-arrow svg{ width: 18px; height: 18px; }
+.recap-arrow[disabled]{ opacity: .32; cursor: default; }
+.recap-month{ flex: 1; text-align: center; font-size: 14px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: var(--ink-2); }
+.recap-card{
+  background: var(--surface); border: 1px solid var(--line); border-radius: 24px;
+  padding: 18px 16px 16px; box-shadow: var(--shadow-card);
+}
+.recap-big{ margin: 0; line-height: 1.05; letter-spacing: -0.04em; }
+.recap-big-num{ font-size: 46px; font-weight: 800; color: var(--ink); }
+.recap-big-unit{ font-size: 16px; font-weight: 700; color: var(--ink-2); margin-left: 6px; letter-spacing: -0.01em; }
+.recap-tagline{ margin: 6px 0 0; font-size: 12.5px; color: var(--ink-2); }
+.recap-stats{ display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 14px; }
+.recap-stat{
+  background: var(--surface-2); border-radius: 16px; padding: 10px 12px;
+  display: flex; flex-direction: column; gap: 1px;
+}
+.recap-stat-num{ font-size: 22px; font-weight: 800; letter-spacing: -0.02em; color: var(--ink); line-height: 1.15; }
+.recap-stat-lab{ font-size: 11.5px; font-weight: 600; color: var(--ink-2); }
+.recap-sec-title{
+  margin: 14px 0 6px; font-size: 11px; font-weight: 800; letter-spacing: .12em;
+  text-transform: uppercase; color: var(--ink-3);
+}
+.recap-energy-row{ display: flex; gap: 6px; flex-wrap: wrap; }
+.en-tag{ display: inline-flex; align-items: center; gap: 6px; padding: 6px 11px; border-radius: 999px; font-size: 12.5px; font-weight: 700; }
+.en-tag i{ width: 6px; height: 6px; border-radius: 50%; background: currentColor; display: block; }
+.en-tag b{ font-weight: 800; }
+.en-tag.low{ background: var(--peach-soft); color: var(--peach-ink); }
+.en-tag.okay{ background: var(--lav-soft); color: var(--lav-ink); }
+.en-tag.high{ background: var(--sage-soft); color: var(--sage-ink); }
+.recap-energy-line{ margin: 8px 0 0; font-size: 13px; color: var(--ink-2); }
+.recap-hl-list{ list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+.recap-hl{
+  display: flex; align-items: center; gap: 8px; background: var(--surface-2);
+  border-radius: 14px; padding: 9px 11px;
+}
+.recap-hl-dot{ flex: 0 0 auto; width: 8px; height: 8px; border-radius: 50%; background: var(--sage); }
+.recap-hl-dot.must{ background: var(--amber); }
+.recap-hl-main{ flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.recap-hl-text{ font-size: 13.5px; font-weight: 600; overflow-wrap: anywhere; line-height: 1.35; }
+.recap-hl-date{ font-size: 11px; color: var(--ink-3); }
+.recap-hl-tag{
+  flex: 0 0 auto; font-size: 10px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase;
+  color: var(--amber-ink); background: var(--amber-soft); padding: 2px 7px; border-radius: 999px;
+}
+.recap-hl-tag.bonus{ color: var(--lav-ink); background: var(--lav-soft); }
+.recap-foot{ margin: 16px 0 12px; text-align: center; font-size: 11.5px; letter-spacing: .1em; color: var(--ink-3); }
+.recap-empty{ text-align: center; padding: 22px 8px 18px; }
+.recap-empty-badge{
+  width: 54px; height: 54px; border-radius: 50%; background: var(--sage-soft); color: var(--sage-ink);
+  display: inline-grid; place-items: center; margin-bottom: 12px;
+}
+.recap-empty-badge svg{ width: 24px; height: 24px; }
+.recap-empty h3{ margin: 0 0 4px; font-size: 20px; font-weight: 800; letter-spacing: -0.02em; }
+.recap-empty p{ margin: 0; font-size: 14px; color: var(--ink-2); }
+
+@media (prefers-reduced-motion: reduce){
+  *, *::before, *::after{
+    animation-duration: .001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .001ms !important;
+  }
+}
+</style>
+</head>
+<body>
+
+<div class="app">
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2.4" fill="currentColor" stroke="none"/></svg>
+      </span>
+      <div>
+        <div class="brand-name">One Screen</div>
+        <div class="brand-sub">Focus planner</div>
+      </div>
+    </div>
+    <button type="button" class="icon-btn" id="menuBtn" data-act="open-drawer" aria-label="Menu" aria-haspopup="dialog">
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><circle cx="5" cy="12" r="1.7"/><circle cx="12" cy="12" r="1.7"/><circle cx="19" cy="12" r="1.7"/></svg>
+    </button>
+  </header>
+
+  <main id="main">
+    <section class="hero" aria-label="Today">
+      <p class="eyebrow" id="dateLine">Today</p>
+      <h1 class="greeting" id="greeting">Hello.</h1>
+      <p class="tagline">No setup. One screen. Guilt-free focus.</p>
+    </section>
+
+    <section class="today" aria-labelledby="todayTitle">
+      <div class="sec-head">
+        <h2 id="todayTitle">Today</h2>
+        <span class="sec-chip" id="todayCount" aria-live="off">0 of 3</span>
+      </div>
+
+      <div class="energy" id="energyBox">
+        <div class="energy-seg" id="energySeg" role="radiogroup" aria-label="Energy battery">
+          <button type="button" role="radio" aria-checked="false" data-act="set-energy" data-energy="low"><span class="energy-dots" aria-hidden="true"><i class="on"></i></span>Low</button>
+          <button type="button" role="radio" aria-checked="false" data-act="set-energy" data-energy="okay"><span class="energy-dots" aria-hidden="true"><i class="on"></i><i class="on"></i></span>Okay</button>
+          <button type="button" role="radio" aria-checked="true" class="is-on" data-act="set-energy" data-energy="high"><span class="energy-dots" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i></span>High</button>
+        </div>
+        <p class="energy-note" id="energyNote">High battery — three is plenty.</p>
+      </div>
+
+      <div class="pending-bar" id="pendingBar" hidden>
+        <span id="pendingText">Items are waiting for a gentle choice.</span>
+        <button type="button" class="mini-pill" id="reviewPendingBtn" data-act="review-pending">Review</button>
+      </div>
+
+      <div class="sample-bar" id="sampleBar" hidden>
+        <span>Sample day</span>
+        <button type="button" class="mini-pill" id="clearSamplesBtn" data-act="clear-samples">Clear samples &amp; start fresh</button>
+      </div>
+
+      <ol class="slots" id="slots" aria-label="Today's three slots"></ol>
+
+      <div class="full-note" id="fullNote" hidden>
+        <p><strong id="fullNoteTitle">Today's three are set.</strong> Something else on your mind?</p>
+        <button type="button" class="btn soft" id="parkPromptBtn" data-act="park-prompt">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><line x1="12" y1="5" x2="12" y2="18"/><polyline points="6 12.5 12 18.5 18 12.5"/></svg>
+          Move to Parking Lot instead?
+        </button>
+      </div>
+    </section>
+
+    <section class="parking" aria-labelledby="parkTitleLabel">
+      <button type="button" class="park-toggle" id="parkToggle" data-act="toggle-park" aria-expanded="false" aria-controls="parkBody">
+        <span class="park-ico" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 13l2.2-6.2A2 2 0 0 1 8.1 5.5h7.8a2 2 0 0 1 1.9 1.3L20 13"/><path d="M4 13h4.2l1.2 2.2h5.2L15.8 13H20v4.5a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V13z"/></svg>
+        </span>
+        <span class="park-titles">
+          <span class="park-label" id="parkTitleLabel">Parking Lot</span>
+          <span class="park-sub">Brain dump · not forgotten</span>
+        </span>
+        <span class="park-count" id="parkCount" hidden>0</span>
+        <span class="chev" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><polyline points="6 9 12 15 18 9"/></svg>
+        </span>
+      </button>
+      <div class="park-body" id="parkBody" hidden>
+        <p class="park-full-hint" id="parkFullHint" hidden>Today's three are full. Finish or clear one to bring something back.</p>
+        <ul class="park-list" id="parkList"></ul>
+        <form class="park-form" id="parkForm" novalidate>
+          <input class="inp" id="parkInput" type="text" placeholder="Park a thought for later…" maxlength="120" autocomplete="off" enterkeyhint="done" aria-label="Park a thought for later">
+          <button type="submit" class="btn primary sm">Park it</button>
+        </form>
+        <p class="park-hint">For later — not forgotten.</p>
+      </div>
+    </section>
+
+    <section class="wins" aria-labelledby="winsLabel">
+      <button type="button" class="park-toggle" id="winsToggle" data-act="toggle-wins" aria-expanded="false" aria-controls="winsBody">
+        <span class="park-ico wins-ico" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3.5l2 5.4 5.7 1.6-5.7 1.6L12 17.5l-2-5.4-5.7-1.6L10 8.9 12 3.5z"/><circle cx="19" cy="18" r="1.4" fill="currentColor" stroke="none"/></svg>
+        </span>
+        <span class="park-titles">
+          <span class="park-label" id="winsLabel">Tiny Wins</span>
+          <span class="park-sub">Only wins · zero misses counted</span>
+        </span>
+        <span class="wins-count" id="winsCount" hidden>0 wins</span>
+        <span class="chev" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><polyline points="6 9 12 15 18 9"/></svg>
+        </span>
+      </button>
+      <div class="wins-body" id="winsBody" hidden>
+        <p class="wins-head">Things you actually finished — zero misses counted.</p>
+        <div class="recap-row">
+          <button type="button" class="recap-pill" id="recapBtn" data-act="open-recap">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="4" y="5.5" width="16" height="14" rx="3"/><line x1="4" y1="10" x2="20" y2="10"/><line x1="9" y1="3.5" x2="9" y2="7"/><line x1="15" y1="3.5" x2="15" y2="7"/></svg>
+            <span id="recapBtnLabel">Monthly recap</span>
+          </button>
+          <span class="recap-hint">A gentle monthly wrap. Wins only — never misses.</span>
+        </div>
+        <div id="winsListWrap"></div>
+        <form class="wins-form" id="winsForm" novalidate>
+          <input class="inp" id="winInput" type="text" placeholder="Add a bonus win…" maxlength="90" autocomplete="off" enterkeyhint="done" aria-label="Add a bonus win">
+          <button type="submit" class="btn primary sm">Add win</button>
+        </form>
+        <div class="wins-chips" id="winsChips" role="group" aria-label="Quick bonus wins">
+          <button type="button" class="win-chip" data-act="quick-win" data-text="Drank water">Drank water</button>
+          <button type="button" class="win-chip" data-act="quick-win" data-text="Replied to one email">Replied to one email</button>
+          <button type="button" class="win-chip" data-act="quick-win" data-text="Stepped outside">Stepped outside</button>
+        </div>
+      </div>
+    </section>
+
+    <div class="fresh-row">
+      <button type="button" class="fresh-btn" id="freshBtn" data-act="fresh-start">
+        <span class="fresh-ico" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 19c0-8 5-13 14-14-1 9-6 14-14 14z"/><path d="M5 19c3-5 6-7.5 10-9.5"/></svg>
+        </span>
+        <span class="fresh-copy">
+          <strong>Fresh start</strong>
+          <small>End the day gently — nothing is lost or counted</small>
+        </span>
+      </button>
+    </div>
+
+    <p class="privacy-foot">Offline · Stays on this device · No account, no sign-up</p>
+  </main>
+</div>
+
+<!-- Gentle reset bottom sheet -->
+<div class="overlay sheet-overlay" id="resetOverlay" hidden>
+  <div class="sheet" id="resetSheet" role="dialog" aria-modal="true" aria-labelledby="resetTitle" tabindex="-1">
+    <div class="sheet-grab" aria-hidden="true"></div>
+    <button type="button" class="sheet-close" data-act="close-reset" aria-label="Close">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false"><line x1="6" y1="6" x2="18" y2="18"/><line x1="18" y1="6" x2="6" y2="18"/></svg>
+    </button>
+    <div id="resetContent"></div>
+  </div>
+</div>
+
+<!-- "Today is full" gentle choice sheet -->
+<div class="overlay sheet-overlay" id="askOverlay" hidden>
+  <div class="sheet" id="askSheet" role="dialog" aria-modal="true" aria-labelledby="askTitle" tabindex="-1">
+    <div class="sheet-grab" aria-hidden="true"></div>
+    <div id="askContent"></div>
+  </div>
+</div>
+
+<!-- Monthly Recap sheet -->
+<div class="overlay sheet-overlay" id="recapOverlay" hidden>
+  <div class="sheet recap-sheet" id="recapSheet" role="dialog" aria-modal="true" aria-labelledby="recapTitle" tabindex="-1">
+    <div class="sheet-grab" aria-hidden="true"></div>
+    <button type="button" class="sheet-close" data-act="close-recap" aria-label="Close">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false"><line x1="6" y1="6" x2="18" y2="18"/><line x1="18" y1="6" x2="6" y2="18"/></svg>
+    </button>
+    <div id="recapContent"></div>
+  </div>
+</div>
+
+<!-- Menu drawer -->
+<div class="overlay drawer-overlay" id="drawerOverlay" hidden>
+  <aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="drawerTitle" tabindex="-1">
+    <div class="drawer-head">
+      <h2 id="drawerTitle">Menu</h2>
+      <button type="button" class="icon-btn" data-act="close-drawer" aria-label="Close menu">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false"><line x1="6" y1="6" x2="18" y2="18"/><line x1="18" y1="6" x2="6" y2="18"/></svg>
+      </button>
+    </div>
+
+    <section class="d-sec" aria-labelledby="dAppearance">
+      <h3 id="dAppearance">Appearance</h3>
+      <div class="seg" id="themeSeg" role="radiogroup" aria-label="Appearance">
+        <button type="button" role="radio" aria-checked="true" data-act="set-theme" data-theme-opt="auto">Auto</button>
+        <button type="button" role="radio" aria-checked="false" data-act="set-theme" data-theme-opt="light">Light</button>
+        <button type="button" role="radio" aria-checked="false" data-act="set-theme" data-theme-opt="dark">Dark</button>
+      </div>
+      <p class="d-help" style="margin-top:8px;margin-bottom:0;">Auto follows your phone's light or dark setting.</p>
+    </section>
+
+    <section class="d-sec" aria-labelledby="dBackup">
+      <h3 id="dBackup">Backup</h3>
+      <p class="d-help">Your list lives only in this browser. Export a backup before clearing browser data or moving to a new phone.</p>
+      <div class="d-btns">
+        <button type="button" class="btn soft" data-act="export">Export backup (.json)</button>
+        <button type="button" class="btn soft" data-act="import-pick">Import backup…</button>
+        <input type="file" id="importFile" accept=".json,application/json" hidden>
+      </div>
+      <div class="inline-confirm" id="importConfirm" hidden>
+        <p id="importSummary"></p>
+        <div class="inline-actions">
+          <button type="button" class="btn primary sm" data-act="import-apply">Restore backup</button>
+          <button type="button" class="btn ghost sm" data-act="import-cancel">Cancel</button>
+        </div>
+      </div>
+      <p class="d-status" id="backupStatus" aria-live="polite"></p>
+    </section>
+
+    <section class="d-sec" aria-labelledby="dHome">
+      <h3 id="dHome">Save to iPhone Home Screen</h3>
+      <ol class="tips">
+        <li>Open this page in Safari.</li>
+        <li>Tap the Share button.</li>
+        <li>Scroll down and tap <strong>Add to Home Screen</strong>.</li>
+      </ol>
+    </section>
+
+    <section class="d-sec" aria-labelledby="dSample">
+      <h3 id="dSample">Sample day</h3>
+      <p class="d-help">Bring back the three sample tasks and two parked notes to see a full day again.</p>
+      <button type="button" class="btn soft" id="loadSampleBtn" data-act="load-sample">Load sample day</button>
+      <div class="inline-confirm" id="sampleConfirm" hidden>
+        <p>Replace your current list with the sample day?</p>
+        <div class="inline-actions">
+          <button type="button" class="btn primary sm" data-act="sample-apply">Load sample</button>
+          <button type="button" class="btn ghost sm" data-act="sample-cancel">Cancel</button>
+        </div>
+      </div>
+    </section>
+
+    <p class="drawer-foot">One-Screen Focus Planner · v2.0<br>Made for busy, easily-overwhelmed brains.<br>Offline · No account · Nothing leaves this device.</p>
+  </aside>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+<div class="cheer" id="cheer" aria-hidden="true"></div>
+<div class="sr-only" id="srLive" aria-live="polite" aria-atomic="true"></div>
+
+<script>
+(function(){
+'use strict';
+
+/* ============================================================
+   Constants & helpers
+   ============================================================ */
+var STORAGE_KEY = 'onescreenFocusPlanner.v1';
+var MAX = 3;
+var ENERGY = { low: 1, okay: 2, high: 3 };
+var ENERGY_LABEL = { low: 'Low', okay: 'Okay', high: 'High' };
+var ENERGY_NOTE = {
+  low: 'Low battery? One thing is plenty.',
+  okay: 'Okay battery — two things are plenty.',
+  high: 'High battery — three is plenty.'
+};
+var CHEER_COPY = ['That counts.', 'One real step done.', 'Nice — you showed up.'];
+var SAMPLE_TASKS = [
+  { text: "Reply to the message I've been avoiding", step: "Just open the chat." },
+  { text: "Wash the dishes in the sink", step: "Just fill the basin." },
+  { text: "Put away the laundry", step: "Just fold three things." }
+];
+var SAMPLE_PARK = ["Look up weekend train times", "Order a birthday card"];
+var SAMPLE_WINS = [
+  { text: "Replied to the message I'd been avoiding", step: "Just open the chat.", daysAgo: 2, hour: 10, isMustDo: true, isBonus: false, energyLevel: 'high' },
+  { text: "Put away the laundry", step: "", daysAgo: 4, hour: 17, isMustDo: true, isBonus: false, energyLevel: 'low' },
+  { text: "Drank water", step: "", daysAgo: 6, hour: 12, isMustDo: false, isBonus: true, energyLevel: 'low' },
+  { text: "Washed the dishes in the sink", step: "", daysAgo: 9, hour: 19, isMustDo: false, isBonus: false, energyLevel: 'okay' }
+];
+
+function $(sel, root){ return (root || document).querySelector(sel); }
+function $$(sel, root){ return Array.prototype.slice.call((root || document).querySelectorAll(sel)); }
+
+var SVG_OPEN = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">';
+var ICON = {
+  check: SVG_OPEN + '<polyline points="5 12.5 10 17.5 19 7"/></svg>',
+  clock: SVG_OPEN + '<circle cx="12" cy="12" r="8.5"/><polyline points="12 7.5 12 12 15 14"/></svg>',
+  plus: SVG_OPEN + '<line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>',
+  x: SVG_OPEN + '<line x1="6" y1="6" x2="18" y2="18"/><line x1="18" y1="6" x2="6" y2="18"/></svg>',
+  arrowUp: SVG_OPEN + '<line x1="12" y1="19" x2="12" y2="6"/><polyline points="6 11.5 12 5.5 18 11.5"/></svg>',
+  arrowDown: SVG_OPEN + '<line x1="12" y1="5" x2="12" y2="18"/><polyline points="6 12.5 12 18.5 18 12.5"/></svg>',
+  stepArrow: SVG_OPEN + '<path d="M5 5v7a4 4 0 0 0 4 4h9"/><polyline points="14 12 18 16 14 20"/></svg>',
+  pin: SVG_OPEN + '<path d="M9.5 3.5h5l-.7 5 2.7 2.7V13h-3.5v6.5l-1 1-1-1V13H7.5v-1.8l2.7-2.7-.7-5z"/></svg>',
+  spark: SVG_OPEN + '<path d="M12 3.5l2 5.4 5.7 1.6-5.7 1.6L12 17.5l-2-5.4-5.7-1.6L10 8.9 12 3.5z"/><circle cx="19" cy="18" r="1.3" fill="currentColor" stroke="none"/></svg>',
+  chevLeft: SVG_OPEN + '<polyline points="14.5 6 8.5 12 14.5 18"/></svg>',
+  chevRight: SVG_OPEN + '<polyline points="9.5 6 15.5 12 9.5 18"/></svg>'
+};
+
+function esc(s){
+  return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){
+    return ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c];
+  });
+}
+function uid(){
+  return 'i' + Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
+}
+function pad2(n){ return (n < 10 ? '0' : '') + n; }
+function todayKey(){
+  var d = new Date();
+  return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate());
+}
+function dayKeyOf(ts){
+  var d = new Date(ts);
+  return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate());
+}
+function currentMonthKey(){
+  var d = new Date();
+  return d.getFullYear() + '-' + pad2(d.getMonth() + 1);
+}
+function monthKeyOf(ts){
+  var d = new Date(ts);
+  return d.getFullYear() + '-' + pad2(d.getMonth() + 1);
+}
+function parseMonthKey(k){
+  var p = String(k).split('-');
+  return new Date(Number(p[0]), Number(p[1]) - 1, 1);
+}
+function addMonth(k, delta){
+  var d = parseMonthKey(k);
+  d.setMonth(d.getMonth() + delta);
+  return d.getFullYear() + '-' + pad2(d.getMonth() + 1);
+}
+function monthNameOf(k){
+  try { return new Intl.DateTimeFormat('en-US', { month: 'long' }).format(parseMonthKey(k)); }
+  catch(e){ return k; }
+}
+function monthTitle(k){
+  try { return new Intl.DateTimeFormat('en-US', { month: 'long', year: 'numeric' }).format(parseMonthKey(k)); }
+  catch(e){ return k; }
+}
+function reduceMotion(){
+  return !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+}
+function announce(msg){
+  var el = $('#srLive');
+  if(!el) return;
+  el.textContent = '';
+  setTimeout(function(){ el.textContent = msg; }, 40);
+}
+
+/* ============================================================
+   State
+   ============================================================ */
+function sampleTasks(){
+  var now = Date.now();
+  return SAMPLE_TASKS.map(function(t, i){
+    return { id: uid() + 's' + i, text: t.text, step: t.step, done: false, pinned: false, createdAt: now + i, sample: true };
+  });
+}
+function sampleParking(){
+  var now = Date.now();
+  return SAMPLE_PARK.map(function(p, i){
+    return { id: uid() + 'p' + i, text: p, createdAt: now + i, sample: true };
+  });
+}
+function sampleWins(){
+  var now = new Date();
+  var nowMs = now.getTime();
+  var monthStart = new Date(now.getFullYear(), now.getMonth(), 1, 0, 0, 0).getTime();
+  return SAMPLE_WINS.map(function(w, i){
+    var d = new Date(nowMs - w.daysAgo * 86400000);
+    d.setHours(w.hour, 15, 0, 0);
+    var ts = d.getTime();
+    if(ts > nowMs) ts = nowMs - (i + 1) * 20 * 60000;
+    if(ts < monthStart) ts = Math.min(monthStart + (i + 1) * 45 * 60000, nowMs - 60000);
+    return {
+      id: uid() + 'w' + i,
+      text: w.text,
+      step: w.step,
+      ts: ts,
+      isMustDo: !!w.isMustDo,
+      isBonus: !!w.isBonus,
+      energyLevel: w.energyLevel,
+      sample: true,
+      taskId: ''
+    };
+  }).sort(function(a, b){ return b.ts - a.ts; });
+}
+function freshSampleState(){
+  return {
+    version: 2,
+    date: todayKey(),
+    energy: 'high',
+    tasks: sampleTasks(),
+    parking: sampleParking(),
+    pending: [],
+    wins: sampleWins(),
+    theme: 'auto',
+    samples: true
+  };
+}
+function sanitizeEnergy(e){
+  return (e === 'low' || e === 'okay' || e === 'high') ? e : 'high';
+}
+function sanitizeWins(arr){
+  if(!Array.isArray(arr)) return [];
+  return arr.filter(function(w){ return w && typeof w.text === 'string' && w.text.trim(); })
+    .slice(0, 600)
+    .map(function(w){
+      return {
+        id: (typeof w.id === 'string' && w.id) ? w.id : uid(),
+        text: w.text.trim().slice(0, 120),
+        step: (typeof w.step === 'string') ? w.step.trim().slice(0, 90) : '',
+        ts: Number(w.ts) || Date.now(),
+        isMustDo: !!w.isMustDo,
+        isBonus: !!w.isBonus,
+        energyLevel: sanitizeEnergy(w.energyLevel),
+        sample: !!w.sample,
+        taskId: (typeof w.taskId === 'string') ? w.taskId : ''
+      };
+    })
+    .sort(function(a, b){ return b.ts - a.ts; });
+}
+function sanitizeTasks(arr){
+  if(!Array.isArray(arr)) return [];
+  return arr.filter(function(t){ return t && typeof t.text === 'string' && t.text.trim(); })
+    .slice(0, 30)
+    .map(function(t){
+      return {
+        id: (typeof t.id === 'string' && t.id) ? t.id : uid(),
+        text: t.text.trim().slice(0, 120),
+        step: (typeof t.step === 'string') ? t.step.trim().slice(0, 90) : '',
+        done: !!t.done,
+        pinned: !!t.pinned,
+        createdAt: Number(t.createdAt) || Date.now(),
+        sample: !!t.sample
+      };
+    });
+}
+function sanitizeParking(arr){
+  if(!Array.isArray(arr)) return [];
+  return arr.filter(function(p){ return p && typeof p.text === 'string' && p.text.trim(); })
+    .slice(0, 60)
+    .map(function(p){
+      return {
+        id: (typeof p.id === 'string' && p.id) ? p.id : uid(),
+        text: p.text.trim().slice(0, 120),
+        createdAt: Number(p.createdAt) || Date.now(),
+        sample: !!p.sample
+      };
+    });
+}
+function sanitizePending(arr){
+  if(!Array.isArray(arr)) return [];
+  return arr.filter(function(p){ return p && typeof p.text === 'string' && p.text.trim(); })
+    .slice(0, 30)
+    .map(function(p){
+      return {
+        id: (typeof p.id === 'string' && p.id) ? p.id : uid(),
+        text: p.text.trim().slice(0, 120),
+        step: (typeof p.step === 'string') ? p.step.trim().slice(0, 90) : '',
+        pinned: !!p.pinned,
+        createdAt: Number(p.createdAt) || Date.now()
+      };
+    });
+}
+
+function dedupePins(list){
+  var seen = false;
+  list.forEach(function(t){
+    if(t.pinned){
+      if(seen) t.pinned = false;
+      else seen = true;
+    }
+  });
+}
+function pickKeep(active, cap){
+  var keep = [];
+  var pinned = null;
+  for(var i = 0; i < active.length; i++){ if(active[i].pinned){ pinned = active[i]; break; } }
+  if(pinned) keep.push(pinned);
+  for(var j = 0; j < active.length && keep.length < cap; j++){
+    if(active[j] !== pinned) keep.push(active[j]);
+  }
+  return keep.slice(0, Math.max(0, cap));
+}
+function enforceCapacity(st){
+  var cap = ENERGY[sanitizeEnergy(st.energy)] || 3;
+  st.energy = sanitizeEnergy(st.energy);
+  var active = st.tasks.filter(function(t){ return !t.done; });
+  if(active.length <= cap) return;
+  var keep = pickKeep(active, cap);
+  var extras = active.filter(function(t){ return keep.indexOf(t) < 0; });
+  st.tasks = st.tasks.filter(function(t){ return t.done; }).concat(keep);
+  extras.forEach(function(t){
+    st.parking.push({ id: uid(), text: t.text, createdAt: t.createdAt || Date.now(), sample: false });
+  });
+}
+
+function loadState(){
+  var raw = null;
+  try { raw = localStorage.getItem(STORAGE_KEY); } catch(e){}
+  if(!raw) return freshSampleState();
+  var s = null;
+  try { s = JSON.parse(raw); } catch(e){}
+  if(!s || typeof s !== 'object') return freshSampleState();
+
+  var st = {
+    version: 2,
+    date: (typeof s.date === 'string') ? s.date : todayKey(),
+    energy: sanitizeEnergy(s.energy),
+    tasks: sanitizeTasks(s.tasks),
+    parking: sanitizeParking(s.parking),
+    pending: sanitizePending(s.pending),
+    wins: sanitizeWins(s.wins),
+    theme: (s.theme === 'light' || s.theme === 'dark' || s.theme === 'auto') ? s.theme : 'auto',
+    samples: !!s.samples
+  };
+  dedupePins(st.tasks);
+  dedupePins(st.pending);
+  // Enforce the active limit for the current energy mode on loaded data.
+  enforceCapacity(st);
+  // Day rollover: unfinished items move to a gentle reset instead of "overdue".
+  var tk = todayKey();
+  if(st.date !== tk){
+    var carry = st.tasks.filter(function(t){ return !t.done; }).map(function(t){
+      return { id: uid(), text: t.text, step: t.step, pinned: !!t.pinned, createdAt: t.createdAt || Date.now() };
+    });
+    st.pending = carry.concat(st.pending);
+    dedupePins(st.pending);
+    st.tasks = [];
+    st.date = tk;
+  }
+  return st;
+}
+
+function save(){
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch(e){}
+}
+
+var state = loadState();
+
+/* UI-only state */
+var ui = {
+  composerSlot: null,   // 1..cap when an empty slot's composer is open
+  draftText: '',
+  draftStep: '',
+  parkOpen: false,
+  winsOpen: false,
+  resetOpen: false,
+  resetConfirm: false,
+  blockedResetId: null,
+  confirmLetGoId: null,
+  recapOpen: false,
+  recapMonth: currentMonthKey(),
+  importPending: null,
+  sampleConfirm: false
+};
+
+/* Timer state (in-memory only; a reload simply stops the timer) */
+var timer = {
+  taskId: null,
+  panelFor: null,
+  totalMs: 120000,
+  remainingMs: 120000,
+  endsAt: 0,
+  running: false,
+  phase: 'idle', // idle | running | paused | done
+  tickId: null
+};
+
+function activeTasks(){ return state.tasks.filter(function(t){ return !t.done; }); }
+function doneTasks(){ return state.tasks.filter(function(t){ return t.done; }); }
+function capacity(){ return ENERGY[sanitizeEnergy(state.energy)] || 3; }
+function hasSampleItems(){
+  return state.tasks.some(function(t){ return t.sample; }) || state.parking.some(function(p){ return p.sample; }) || state.wins.some(function(w){ return w.sample; });
+}
+function fullNoteTitle(){
+  if(state.energy === 'low') return "Today's one thing is set.";
+  if(state.energy === 'okay') return "Today's two are set.";
+  return "Today's three are set.";
+}
+function fullGuardToast(){
+  if(state.energy === 'low') return "Low battery day — one thing is plenty. Finish it or clear it first.";
+  if(state.energy === 'okay') return "Today's two are set — finish or clear one first.";
+  return "Today's three are full — finish or clear one first.";
+}
+function parkFullHintText(){
+  if(state.energy === 'low') return "Today's one thing is set. Finish or clear it to bring something back.";
+  if(state.energy === 'okay') return "Today's two are set. Finish or clear one to bring something back.";
+  return "Today's three are full. Finish or clear one to bring something back.";
+}
+function blockedResetNoteText(){
+  if(state.energy === 'low') return "Today's one thing is set — park it or let it go for now.";
+  if(state.energy === 'okay') return "Today's two are set — park it or let it go for now.";
+  return "Today's three are full — park it or let it go for now.";
+}
+
+/* ============================================================
+   Timer engine
+   ============================================================ */
+function currentRemaining(){
+  return timer.running ? Math.max(0, timer.endsAt - Date.now()) : timer.remainingMs;
+}
+function fmt(ms){
+  var s = Math.max(0, Math.ceil(ms / 1000));
+  return pad2(Math.floor(s / 60)) + ':' + pad2(s % 60);
+}
+function pctDone(){
+  if(!timer.totalMs) return 0;
+  return Math.max(0, Math.min(100, 100 - (timer.remainingMs / timer.totalMs * 100)));
+}
+function ensureTick(){
+  if(timer.tickId) return;
+  timer.tickId = setInterval(tick, 200);
+}
+function stopTick(){
+  if(timer.tickId){ clearInterval(timer.tickId); timer.tickId = null; }
+}
+function resetTimerObject(){
+  timer.taskId = null;
+  timer.panelFor = null;
+  timer.totalMs = 120000;
+  timer.remainingMs = 120000;
+  timer.endsAt = 0;
+  timer.running = false;
+  timer.phase = 'idle';
+  timer.tickId = null;
+}
+function stopTimer(){
+  stopTick();
+  resetTimerObject();
+}
+function startTimerFor(id, minutes){
+  var task = state.tasks.find(function(t){ return t.id === id; });
+  if(!task) return;
+  timer.taskId = id;
+  timer.panelFor = id;
+  timer.totalMs = minutes * 60000;
+  timer.remainingMs = timer.totalMs;
+  timer.endsAt = Date.now() + timer.totalMs;
+  timer.running = true;
+  timer.phase = 'running';
+  ensureTick();
+  render();
+  announce('Two minute timer started.'.replace('Two minute', minutes === 2 ? 'Two minute' : minutes + ' minute'));
+}
+function tick(){
+  if(!timer.running || !timer.taskId) return;
+  var rem = timer.endsAt - Date.now();
+  if(rem <= 0){
+    timer.remainingMs = 0;
+    timer.running = false;
+    timer.phase = 'done';
+    stopTick();
+    var task = state.tasks.find(function(t){ return t.id === timer.taskId; });
+    if(!task || task.done){ stopTimer(); render(); return; }
+    render();
+    var card = document.querySelector('.slot-card[data-id="' + timer.taskId + '"]');
+    if(card) sparkle(card);
+    announce(timer.totalMs === 120000 ? "Two minutes done. You showed up." : "Time's up. You showed up.");
+    return;
+  }
+  timer.remainingMs = rem;
+  updateTimerDOM();
+}
+function updateTimerDOM(){
+  if(!timer.taskId) return;
+  var panel = document.querySelector('.timer-panel[data-for="' + timer.taskId + '"]');
+  if(panel){
+    var timeEl = panel.querySelector('[data-timer-time]');
+    if(timeEl) timeEl.textContent = fmt(timer.remainingMs);
+    var bar = panel.querySelector('[data-timer-bar]');
+    if(bar) bar.style.width = pctDone() + '%';
+  }
+  var pillLabel = document.querySelector('.timer-pill[data-id="' + timer.taskId + '"] [data-pill-time]');
+  if(pillLabel){
+    pillLabel.textContent = timer.phase === 'running' ? fmt(timer.remainingMs) : 'Paused · ' + fmt(timer.remainingMs);
+  }
+}
+function toggleTimerPause(){
+  if(timer.phase === 'running'){
+    timer.remainingMs = currentRemaining();
+    timer.running = false;
+    timer.phase = 'paused';
+    stopTick();
+  } else if(timer.phase === 'paused'){
+    timer.endsAt = Date.now() + timer.remainingMs;
+    timer.running = true;
+    timer.phase = 'running';
+    ensureTick();
+  }
+  render();
+  announce(timer.phase === 'paused' ? 'Timer paused.' : 'Timer resumed.');
+}
+
+/* ============================================================
+   Templates
+   ============================================================ */
+function pillTextFor(t){
+  if(timer.taskId === t.id && timer.panelFor === t.id){
+    if(timer.phase === 'running') return fmt(currentRemaining());
+    if(timer.phase === 'paused') return 'Paused · ' + fmt(timer.remainingMs);
+    if(timer.phase === 'done') return "Time's up";
+  }
+  return 'Just 2 min';
+}
+
+function timerPanelHTML(t){
+  if(timer.phase === 'done'){
+    var mins = Math.round(timer.totalMs / 60000);
+    var title = (mins === 2) ? 'Two minutes done. You showed up.' : mins + ' minutes done. You showed up.';
+    return '' +
+      '<div class="timer-panel is-done" data-timer-panel data-for="' + esc(t.id) + '">' +
+        '<div class="timer-done-row">' +
+          '<span class="tc-badge" aria-hidden="true">' + ICON.check + '</span>' +
+          '<div>' +
+            '<p class="timer-done-title">' + title + '</p>' +
+            '<p class="timer-done-sub">Keep going, or call it a win.</p>' +
+          '</div>' +
+        '</div>' +
+        '<div class="timer-ctl">' +
+          '<button type="button" class="tbtn solid" data-timer-act="done-task" data-id="' + esc(t.id) + '">Mark task done</button>' +
+          '<button type="button" class="tbtn" data-timer-act="more">Keep going</button>' +
+          '<button type="button" class="tbtn quiet" data-timer-act="close">Close</button>' +
+        '</div>' +
+      '</div>';
+  }
+  var rem = currentRemaining();
+  var msg = timer.running
+    ? (timer.totalMs === 120000 ? 'Just start. Two minutes is enough.' : 'Just start. A few minutes is enough.')
+    : 'Paused. Pick it back up whenever.';
+  var chips = [2, 5, 10].map(function(m){
+    var on = timer.totalMs === m * 60000;
+    return '<button type="button" class="chip' + (on ? ' is-on' : '') + '" data-timer-act="set" data-min="' + m + '" aria-pressed="' + (on ? 'true' : 'false') + '">' + m + ' min</button>';
+  }).join('');
+  return '' +
+    '<div class="timer-panel" data-timer-panel data-for="' + esc(t.id) + '">' +
+      '<div class="timer-top">' +
+        '<div class="timer-time" data-timer-time role="timer" aria-label="Time remaining">' + fmt(rem) + '</div>' +
+        '<div class="timer-ctl">' +
+          '<button type="button" class="tbtn solid" data-timer-act="toggle">' + (timer.running ? 'Pause' : 'Resume') + '</button>' +
+          '<button type="button" class="tbtn quiet" data-timer-act="close">Stop</button>' +
+        '</div>' +
+      '</div>' +
+      '<div class="timer-bar" aria-hidden="true"><span data-timer-bar style="width:' + pctDone() + '%"></span></div>' +
+      '<div class="timer-bottom">' +
+        '<div class="timer-chips" role="group" aria-label="Timer length">' + chips + '</div>' +
+        '<p class="timer-msg">' + msg + '</p>' +
+      '</div>' +
+    '</div>';
+}
+
+function taskCardHTML(t, slot){
+  var isTimer = (timer.panelFor === t.id && timer.taskId === t.id);
+  return '' +
+    '<li class="slot-card' + (t.pinned ? ' is-must' : '') + '" data-slot="' + slot + '" data-id="' + esc(t.id) + '">' +
+      '<div class="task-top">' +
+        '<span class="slot-num" aria-hidden="true">' + slot + '</span>' +
+        '<div class="task-main">' +
+          (t.pinned ? '<span class="must-flag">' + ICON.pin + 'Must-do</span>' : '') +
+          '<p class="task-text">' + esc(t.text) + '</p>' +
+          (t.step ? '<p class="task-step">' + ICON.stepArrow + '<span>First step: ' + esc(t.step) + '</span></p>' : '') +
+        '</div>' +
+        '<button type="button" class="check" data-act="toggle-done" data-id="' + esc(t.id) + '" aria-label="Mark done: ' + esc(t.text) + '">' +
+          '<span class="ring">' + ICON.check + '</span>' +
+        '</button>' +
+      '</div>' +
+      '<div class="task-meta">' +
+        '<button type="button" class="pill timer-pill' + (isTimer ? ' is-active' : '') + '" data-act="timer-pill" data-id="' + esc(t.id) + '" aria-label="Start a 2 minute timer for: ' + esc(t.text) + '">' +
+          ICON.clock + '<span data-pill-time>' + pillTextFor(t) + '</span>' +
+        '</button>' +
+        '<button type="button" class="pin-pill' + (t.pinned ? ' is-on' : '') + '" data-act="toggle-pin" data-id="' + esc(t.id) + '" aria-pressed="' + (t.pinned ? 'true' : 'false') + '" aria-label="' + (t.pinned ? 'Unpin Must-do: ' : 'Pin as Must-do: ') + esc(t.text) + '">' +
+          ICON.pin + '<span>' + (t.pinned ? 'Pinned' : 'Must-do') + '</span>' +
+        '</button>' +
+        '<button type="button" class="ghost-mini" data-act="remove-task" data-id="' + esc(t.id) + '" aria-label="Remove from Today: ' + esc(t.text) + '">Remove</button>' +
+      '</div>' +
+      (isTimer ? timerPanelHTML(t) : '') +
+    '</li>';
+}
+
+function emptySlotHTML(slot, isEmptyDay){
+  if(ui.composerSlot === slot){
+    return '' +
+      '<li class="slot-empty is-open" data-slot="' + slot + '">' +
+        '<form class="composer" data-form="add-task" novalidate>' +
+          '<div class="composer-head">' +
+            '<span class="slot-num" aria-hidden="true">' + slot + '</span>' +
+            '<span class="composer-title">What\'s one thing?</span>' +
+          '</div>' +
+          '<input class="inp" id="composer-text" name="text" type="text" placeholder="e.g. Reply to Maya\'s message" maxlength="120" autocomplete="off" enterkeyhint="done" aria-label="One thing for today" value="' + esc(ui.draftText) + '" required>' +
+          '<input class="inp" id="composer-step" name="step" type="text" placeholder="First tiny step (optional) — e.g. Just open the file" maxlength="90" autocomplete="off" enterkeyhint="done" aria-label="First tiny step, optional" value="' + esc(ui.draftStep) + '">' +
+          '<div class="composer-actions">' +
+            '<button type="submit" class="btn primary">Add to Today</button>' +
+            '<button type="button" class="btn ghost" data-act="cancel-composer">Cancel</button>' +
+          '</div>' +
+        '</form>' +
+      '</li>';
+  }
+  var placeholder = (isEmptyDay && slot === 1) ? 'What\'s one small thing for today?' : 'Add a gentle priority…';
+  return '' +
+    '<li class="slot-empty" data-slot="' + slot + '">' +
+      '<button type="button" class="slot-add" data-act="open-composer" data-slot="' + slot + '" aria-label="Add a task to slot ' + slot + '">' +
+        '<span class="slot-num ghost" aria-hidden="true">' + slot + '</span>' +
+        '<span class="slot-placeholder">' + placeholder + '</span>' +
+        '<span class="plus" aria-hidden="true">' + ICON.plus + '</span>' +
+      '</button>' +
+    '</li>';
+}
+
+function doneListHTML(){
+  var done = doneTasks();
+  if(!done.length) return '';
+  return '' +
+    '<li class="done-block">' +
+      '<p class="done-head">Done · that counts</p>' +
+      '<ul class="done-list">' +
+        done.map(function(t){
+          return '' +
+            '<li class="done-row" data-id="' + esc(t.id) + '">' +
+              '<span class="done-check" aria-hidden="true">' + ICON.check + '</span>' +
+              '<span class="done-text">' + esc(t.text) + '</span>' +
+              '<button type="button" class="ghost-mini" data-act="undo-done" data-id="' + esc(t.id) + '" aria-label="Undo done: ' + esc(t.text) + '">Undo</button>' +
+            '</li>';
+        }).join('') +
+      '</ul>' +
+    '</li>';
+}
+
+function parkItemHTML(p){
+  var full = activeTasks().length >= capacity();
+  return '' +
+    '<li class="park-item" data-id="' + esc(p.id) + '">' +
+      '<span class="park-text">' + esc(p.text) + '</span>' +
+      '<div class="park-actions">' +
+        '<button type="button" class="pbtn promote" data-act="promote" data-id="' + esc(p.id) + '"' + (full ? ' disabled aria-disabled="true"' : '') + ' aria-label="' + (full ? 'Today is full. Parked: ' + esc(p.text) : 'Move to Today: ' + esc(p.text)) + '">' +
+          ICON.arrowUp + '<span>' + (full ? 'Today full' : 'Today') + '</span>' +
+        '</button>' +
+        '<button type="button" class="pbtn icon-btn-sm" data-act="remove-park" data-id="' + esc(p.id) + '" aria-label="Remove from Parking Lot: ' + esc(p.text) + '">' + ICON.x + '</button>' +
+      '</div>' +
+    '</li>';
+}
+
+function resetItemHTML(p){
+  var blocked = (ui.blockedResetId === p.id);
+  var confirming = !!(p.pinned && ui.confirmLetGoId === p.id);
+  if(confirming){
+    return '' +
+      '<li class="reset-item is-must" data-id="' + esc(p.id) + '">' +
+        '<span class="must-flag">' + ICON.pin + 'Must-do</span>' +
+        '<p class="ri-text">' + esc(p.text) + '</p>' +
+        (p.step ? '<p class="ri-step">First step: ' + esc(p.step) + '</p>' : '') +
+        '<p class="ri-confirm-q" role="alert">This was your Must-do. Keep it for today or really let it go?</p>' +
+        '<div class="ri-actions confirm">' +
+          '<button type="button" class="rbtn bring" data-act="reset-bring" data-id="' + esc(p.id) + '">Keep it for today</button>' +
+          '<button type="button" class="rbtn letgo" data-act="reset-letgo-confirm" data-id="' + esc(p.id) + '">Let it go anyway</button>' +
+          '<button type="button" class="rbtn park" data-act="reset-letgo-cancel" data-id="' + esc(p.id) + '">Cancel</button>' +
+        '</div>' +
+      '</li>';
+  }
+  return '' +
+    '<li class="reset-item' + (p.pinned ? ' is-must' : '') + '" data-id="' + esc(p.id) + '">' +
+      (p.pinned ? '<span class="must-flag">' + ICON.pin + 'Must-do</span>' : '') +
+      '<p class="ri-text">' + esc(p.text) + '</p>' +
+      (p.step ? '<p class="ri-step">First step: ' + esc(p.step) + '</p>' : '') +
+      '<div class="ri-actions">' +
+        '<button type="button" class="rbtn bring" data-act="reset-bring" data-id="' + esc(p.id) + '">Bring to Today</button>' +
+        '<button type="button" class="rbtn park" data-act="reset-park" data-id="' + esc(p.id) + '">Park for later</button>' +
+        '<button type="button" class="rbtn letgo" data-act="reset-letgo" data-id="' + esc(p.id) + '">Let it go</button>' +
+      '</div>' +
+      (blocked ? '<p class="ri-note" role="alert">' + esc(blockedResetNoteText()) + '</p>' : '') +
+    '</li>';
+}
+
+function dayGroupLabel(ts){
+  var k = dayKeyOf(ts);
+  if(k === todayKey()) return 'Today';
+  var y = new Date();
+  y.setDate(y.getDate() - 1);
+  if(k === dayKeyOf(y.getTime())) return 'Yesterday';
+  try {
+    var opts = { weekday: 'short', month: 'short', day: 'numeric' };
+    if(new Date(ts).getFullYear() !== new Date().getFullYear()) opts.year = 'numeric';
+    return new Intl.DateTimeFormat('en-US', opts).format(new Date(ts));
+  } catch(e){ return k; }
+}
+function timeLabel(ts){
+  try { return new Intl.DateTimeFormat('en-US', { hour: 'numeric', minute: '2-digit' }).format(new Date(ts)); }
+  catch(e){ return ''; }
+}
+function winRowHTML(w){
+  var tags = '';
+  if(w.isMustDo) tags += '<span class="win-tag must">Must-do</span>';
+  if(w.isBonus) tags += '<span class="win-tag bonus">bonus</span>';
+  return '' +
+    '<li class="win-row" data-id="' + esc(w.id) + '">' +
+      '<span class="win-ico' + (w.isMustDo ? ' must' : '') + '" aria-hidden="true">' + ICON.check + '</span>' +
+      '<div class="win-main">' +
+        '<p class="win-text">' + esc(w.text) + '</p>' +
+        (w.step ? '<p class="win-step">Tiny step: ' + esc(w.step) + '</p>' : '') +
+        '<p class="win-meta">' + tags + '<span class="win-time">' + esc(timeLabel(w.ts)) + '</span></p>' +
+      '</div>' +
+      '<button type="button" class="win-del" data-act="remove-win" data-id="' + esc(w.id) + '" aria-label="Remove win: ' + esc(w.text) + '">' + ICON.x + '</button>' +
+    '</li>';
+}
+function renderWinsList(){
+  var wrap = $('#winsListWrap');
+  if(!state.wins.length){
+    wrap.innerHTML = '<p class="wins-empty">Nothing here yet — every small finish lands here.</p>';
+    return;
+  }
+  var groups = [];
+  var map = {};
+  state.wins.slice().sort(function(a, b){ return b.ts - a.ts; }).forEach(function(w){
+    var k = dayKeyOf(w.ts);
+    if(!map[k]){ map[k] = { key: k, label: dayGroupLabel(w.ts), items: [] }; groups.push(map[k]); }
+    map[k].items.push(w);
+  });
+  wrap.innerHTML = groups.map(function(g){
+    return '<div class="wins-group" data-day="' + esc(g.key) + '">' +
+      '<p class="wins-group-title">' + esc(g.label) + '</p>' +
+      '<ul class="wins-list">' + g.items.map(winRowHTML).join('') + '</ul>' +
+    '</div>';
+  }).join('');
+}
+
+/* ============================================================
+   Rendering
+   ============================================================ */
+function dateLineText(){
+  try {
+    return new Intl.DateTimeFormat('en-US', { weekday: 'long', month: 'long', day: 'numeric' }).format(new Date());
+  } catch(e){
+    return todayKey();
+  }
+}
+function greetingText(){
+  var h = new Date().getHours();
+  if(h >= 5 && h < 12) return 'Good morning.';
+  if(h >= 12 && h < 17) return 'Good afternoon.';
+  if(h >= 17 && h < 22) return 'Good evening.';
+  return 'A quiet late night.';
+}
+
+function render(){
+  var ae = document.activeElement;
+  var aeId = (ae && ae.id) ? ae.id : null;
+  var aeSel = null;
+  if(ae && aeId && typeof ae.selectionStart === 'number' && ae.tagName === 'INPUT') aeSel = ae.selectionStart;
+
+  $('#dateLine').textContent = dateLineText();
+  $('#greeting').textContent = greetingText();
+
+  var active = activeTasks();
+  var cap = capacity();
+  var isEmptyDay = active.length === 0 && doneTasks().length === 0;
+  $('#todayCount').textContent = active.length + ' of ' + cap;
+
+  var html = '';
+  active.forEach(function(t, i){ html += taskCardHTML(t, i + 1); });
+  for(var s = active.length + 1; s <= cap; s++){ html += emptySlotHTML(s, isEmptyDay); }
+  html += doneListHTML();
+  $('#slots').innerHTML = html;
+
+  updateEnergyUI();
+  $('#sampleBar').hidden = !(state.samples && hasSampleItems());
+  $('#fullNote').hidden = active.length < cap;
+  $('#fullNoteTitle').textContent = fullNoteTitle();
+  $('#pendingBar').hidden = !(state.pending.length > 0 && !ui.resetOpen);
+  if(state.pending.length){
+    $('#pendingText').textContent = state.pending.length === 1
+      ? '1 item is waiting for a gentle choice.'
+      : state.pending.length + ' items are waiting for a gentle choice.';
+  }
+
+  renderParking();
+  renderWins();
+  updateDrawer();
+  if(ui.resetOpen) renderReset();
+
+  // Keep focus on an input across re-renders (composer typing / park input)
+  if(aeId){
+    var el = document.getElementById(aeId);
+    if(el && el !== document.activeElement){
+      try { el.focus({ preventScroll: true }); } catch(e){ el.focus(); }
+      if(aeSel != null && el.tagName === 'INPUT'){
+        try { el.setSelectionRange(aeSel, aeSel); } catch(e){}
+      }
+    }
+  }
+}
+
+function updateEnergyUI(){
+  $$('#energySeg [data-energy]').forEach(function(b){
+    var on = b.dataset.energy === state.energy;
+    b.classList.toggle('is-on', on);
+    b.setAttribute('aria-checked', on ? 'true' : 'false');
+  });
+  $('#energyNote').textContent = ENERGY_NOTE[state.energy];
+}
+
+function renderWins(){
+  var toggle = $('#winsToggle');
+  toggle.setAttribute('aria-expanded', ui.winsOpen ? 'true' : 'false');
+  $('#winsBody').hidden = !ui.winsOpen;
+  var n = state.wins.length;
+  var countEl = $('#winsCount');
+  countEl.textContent = n + (n === 1 ? ' win' : ' wins');
+  countEl.hidden = n === 0;
+  $('#recapBtnLabel').textContent = monthNameOf(currentMonthKey()) + ' recap';
+  if(ui.winsOpen) renderWinsList();
+}
+
+function renderParking(){
+  var activeCount = activeTasks().length;
+  var countEl = $('#parkCount');
+  countEl.textContent = String(state.parking.length);
+  countEl.hidden = state.parking.length === 0;
+
+  var toggle = $('#parkToggle');
+  toggle.setAttribute('aria-expanded', ui.parkOpen ? 'true' : 'false');
+  $('#parkBody').hidden = !ui.parkOpen;
+  $('#parkFullHint').hidden = !(activeCount >= capacity() && state.parking.length > 0);
+  $('#parkFullHint').textContent = parkFullHintText();
+
+  var list = $('#parkList');
+  if(!state.parking.length){
+    list.innerHTML = '<li class="park-empty">Nothing parked. A quiet place for later thoughts.</li>';
+  } else {
+    list.innerHTML = state.parking.map(parkItemHTML).join('');
+  }
+}
+
+function updateDrawer(){
+  $$('#themeSeg [data-theme-opt]').forEach(function(b){
+    var on = b.dataset.themeOpt === state.theme;
+    b.setAttribute('aria-checked', on ? 'true' : 'false');
+    b.classList.toggle('is-on', on);
+  });
+  $('#sampleConfirm').hidden = !ui.sampleConfirm;
+  $('#loadSampleBtn').hidden = ui.sampleConfirm;
+  $('#importConfirm').hidden = !ui.importPending;
+  if(ui.importPending){
+    var act = ui.importPending.tasks.filter(function(t){ return !t.done; }).length;
+    var dn = ui.importPending.tasks.filter(function(t){ return t.done; }).length;
+    var pk = ui.importPending.parking.length;
+    var wn = ui.importPending.wins.length;
+    $('#importSummary').textContent = 'Replace your current list with this backup? (' + act + ' on Today' + (dn ? ', ' + dn + ' done' : '') + ', ' + pk + ' parked' + (wn ? ', ' + wn + (wn === 1 ? ' win' : ' wins') : '') + ')';
+  }
+}
+
+function renderReset(){
+  var box = $('#resetContent');
+  var pending = state.pending;
+  var html = '';
+  if(ui.resetConfirm){
+    html = '' +
+      '<h2 id="resetTitle" class="sheet-title">Start a fresh page?</h2>' +
+      '<p class="sheet-sub">Today\'s finished items clear away. Nothing is tracked or counted — you can add new things whenever you are ready.</p>' +
+      '<div class="ask-actions">' +
+        '<button type="button" class="btn primary" data-act="reset-confirm">Fresh page</button>' +
+        '<button type="button" class="btn ghost" data-act="close-reset">Not yet</button>' +
+      '</div>';
+  } else if(pending.length){
+    html = '' +
+      '<h2 id="resetTitle" class="sheet-title">A gentle reset</h2>' +
+      '<p class="sheet-sub">No streaks, no shame. Pick what feels lighter for each one — every choice is okay.</p>' +
+      '<ul class="reset-list">' + pending.map(resetItemHTML).join('') + '</ul>';
+  } else {
+    html = '' +
+      '<div class="reset-done">' +
+        '<span class="reset-badge" aria-hidden="true">' + ICON.check + '</span>' +
+        '<h2 id="resetTitle" class="sheet-title">Fresh page.</h2>' +
+        '<p class="sheet-sub">Whatever you do today is enough.</p>' +
+        '<button type="button" class="btn primary wide" data-act="close-reset">Start the day</button>' +
+      '</div>';
+  }
+  box.innerHTML = html;
+}
+
+/* ============================================================
+   Theme
+   ============================================================ */
+function applyTheme(){
+  var root = document.documentElement;
+  if(state.theme === 'auto') root.removeAttribute('data-theme');
+  else root.setAttribute('data-theme', state.theme);
+  var dark = (state.theme === 'dark') || (state.theme === 'auto' && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
+  var metas = document.querySelectorAll('meta[name="theme-color"]');
+  for(var mi = 0; mi < metas.length; mi++) metas[mi].setAttribute('content', dark ? '#16151A' : '#FAF8F5');
+  var acMeta = document.querySelector('meta[name="apple-mobile-web-app-status-bar-style"]');
+  if(acMeta) acMeta.setAttribute('content', dark ? 'black-translucent' : 'default');
+}
+if(window.matchMedia){
+  var mq = window.matchMedia('(prefers-color-scheme: dark)');
+  if(mq.addEventListener) mq.addEventListener('change', applyTheme);
+  else if(mq.addListener) mq.addListener(applyTheme);
+}
+
+/* ============================================================
+   Overlays
+   ============================================================ */
+var lastFocus = null;
+function anyOverlayOpen(){
+  return !$('#resetOverlay').hidden || !$('#askOverlay').hidden || !$('#recapOverlay').hidden || !$('#drawerOverlay').hidden;
+}
+function openOverlay(id, focusSel){
+  var ov = document.getElementById(id);
+  if(!ov.hidden) return;
+  if(!anyOverlayOpen()) lastFocus = document.activeElement;
+  ov.hidden = false;
+  document.body.classList.add('lock');
+  var f = focusSel ? ov.querySelector(focusSel) : null;
+  if(f) setTimeout(function(){ try { f.focus({ preventScroll: true }); } catch(e){ f.focus(); } }, 40);
+}
+function closeOverlay(id){
+  var ov = document.getElementById(id);
+  if(ov.hidden) return;
+  ov.hidden = true;
+  if(!anyOverlayOpen()){
+    document.body.classList.remove('lock');
+    if(lastFocus && document.contains(lastFocus)){
+      try { lastFocus.focus({ preventScroll: true }); } catch(e){}
+    }
+    lastFocus = null;
+  }
+}
+
+function openReset(){
+  ui.resetOpen = true;
+  ui.confirmLetGoId = null;
+  $('#pendingBar').hidden = true;
+  renderReset();
+  openOverlay('resetOverlay', '#resetSheet');
+}
+function closeReset(){
+  ui.resetOpen = false;
+  ui.resetConfirm = false;
+  ui.blockedResetId = null;
+  ui.confirmLetGoId = null;
+  closeOverlay('resetOverlay');
+  render();
+}
+
+function openAskFull(text, step){
+  var askTitle = state.energy === 'low' ? "Today's one thing is set" : (state.energy === 'okay' ? "Today's two are set" : "Today's 3 are full");
+  var askLead = state.energy === 'low' ? 'Low battery? One thing is plenty.' : (state.energy === 'okay' ? 'Two is plenty today.' : 'Three is plenty.');
+  $('#askContent').innerHTML = '' +
+    '<h2 id="askTitle" class="sheet-title">' + askTitle + '</h2>' +
+    '<p class="sheet-sub">' + askLead + ' Move “' + esc(text) + '” to the Parking Lot instead? You can bring it back any time a slot opens.</p>' +
+    '<div class="ask-actions">' +
+      '<button type="button" class="btn primary" data-act="ask-park">Move to Parking Lot</button>' +
+      '<button type="button" class="btn ghost" data-act="ask-cancel">Cancel</button>' +
+    '</div>';
+  $('#askOverlay').dataset.text = text;
+  $('#askOverlay').dataset.step = step || '';
+  openOverlay('askOverlay', '#askSheet');
+}
+function closeAsk(){ closeOverlay('askOverlay'); }
+
+/* ---------- Monthly Recap ---------- */
+function recapStats(key){
+  var mw = state.wins.filter(function(w){ return monthKeyOf(w.ts) === key; });
+  var must = 0, bonus = 0;
+  var e = { low: 0, okay: 0, high: 0 };
+  mw.forEach(function(w){
+    if(w.isMustDo) must++;
+    if(w.isBonus) bonus++;
+    var lv = (w.energyLevel === 'low' || w.energyLevel === 'okay') ? w.energyLevel : 'high';
+    e[lv]++;
+  });
+  var highlights = mw.slice().sort(function(a, b){
+    if(a.isMustDo !== b.isMustDo) return a.isMustDo ? -1 : 1;
+    return b.ts - a.ts;
+  }).slice(0, 3);
+  return { wins: mw, total: mw.length, must: must, bonus: bonus, energy: e, highlights: highlights };
+}
+function recapEnergyLine(e){
+  if(e.low > 0) return 'Even on low-battery days, you showed up.';
+  if(e.okay > 0) return 'Okay-battery days, and you still showed up.';
+  return 'A full-charge month — and you used it kindly.';
+}
+function monthShortDay(ts){
+  try { return new Intl.DateTimeFormat('en-US', { month: 'short', day: 'numeric' }).format(new Date(ts)); }
+  catch(e){ return ''; }
+}
+function renderRecap(){
+  var key = ui.recapMonth;
+  var cur = currentMonthKey();
+  var s = recapStats(key);
+  var canNext = key < cur;
+  var html = '' +
+    '<h2 id="recapTitle" class="recap-kicker">Monthly recap</h2>' +
+    '<div class="recap-nav">' +
+      '<button type="button" class="recap-arrow" data-act="recap-prev" aria-label="Previous month">' + ICON.chevLeft + '</button>' +
+      '<span class="recap-month" id="recapMonthLabel" aria-live="polite">' + esc(monthTitle(key)) + '</span>' +
+      '<button type="button" class="recap-arrow" data-act="recap-next" aria-label="Next month"' + (canNext ? '' : ' disabled aria-disabled="true"') + '>' + ICON.chevRight + '</button>' +
+    '</div>';
+  if(s.total === 0){
+    html += '' +
+      '<div class="recap-card recap-empty">' +
+        '<span class="recap-empty-badge" aria-hidden="true">' + ICON.spark + '</span>' +
+        '<h3>A quiet month.</h3>' +
+        '<p>Your first win this month starts the story.</p>' +
+      '</div>' +
+      '<p class="recap-foot">CalmPocket · One Screen</p>';
+  } else {
+    html += '' +
+      '<div class="recap-card">' +
+        '<p class="recap-kicker">Your month in tiny wins</p>' +
+        '<p class="recap-big"><span class="recap-big-num">' + s.total + '</span><span class="recap-big-unit">' + (s.total === 1 ? 'tiny win' : 'tiny wins') + '</span></p>' +
+        '<p class="recap-tagline">Things you actually finished — zero misses counted.</p>' +
+        '<div class="recap-stats">' +
+          '<div class="recap-stat"><span class="recap-stat-num">' + s.must + '</span><span class="recap-stat-lab">Must-do ' + (s.must === 1 ? 'anchor' : 'anchors') + ' finished</span></div>' +
+          '<div class="recap-stat"><span class="recap-stat-num">' + s.bonus + '</span><span class="recap-stat-lab">bonus ' + (s.bonus === 1 ? 'win' : 'wins') + '</span></div>' +
+        '</div>' +
+        '<p class="recap-sec-title">Energy mood</p>' +
+        '<div class="recap-energy-row">' +
+          '<span class="en-tag low"><i></i>Low <b>' + s.energy.low + '</b></span>' +
+          '<span class="en-tag okay"><i></i>Okay <b>' + s.energy.okay + '</b></span>' +
+          '<span class="en-tag high"><i></i>High <b>' + s.energy.high + '</b></span>' +
+        '</div>' +
+        '<p class="recap-energy-line">' + esc(recapEnergyLine(s.energy)) + '</p>' +
+        '<p class="recap-sec-title">Top 3 highlights</p>' +
+        '<ul class="recap-hl-list">' + s.highlights.map(function(w){
+          return '<li class="recap-hl">' +
+            '<span class="recap-hl-dot' + (w.isMustDo ? ' must' : '') + '" aria-hidden="true"></span>' +
+            '<span class="recap-hl-main"><span class="recap-hl-text">' + esc(w.text) + '</span><span class="recap-hl-date">' + esc(monthShortDay(w.ts)) + '</span></span>' +
+            (w.isMustDo ? '<span class="recap-hl-tag">Must-do</span>' : (w.isBonus ? '<span class="recap-hl-tag bonus">bonus</span>' : '')) +
+          '</li>';
+        }).join('') + '</ul>' +
+        '<p class="recap-foot">CalmPocket · One Screen</p>' +
+        '<button type="button" class="btn primary wide" data-act="recap-copy">Copy text summary</button>' +
+      '</div>';
+  }
+  $('#recapContent').innerHTML = html;
+}
+function recapCopyText(){
+  var key = ui.recapMonth;
+  var s = recapStats(key);
+  if(s.total === 0) return '';
+  var lines = [];
+  lines.push('One Screen — ' + monthTitle(key) + ' recap');
+  lines.push('Things I actually finished — zero misses counted.');
+  lines.push('');
+  lines.push('• ' + s.total + (s.total === 1 ? ' tiny win' : ' tiny wins'));
+  lines.push('• ' + s.must + ' Must-do ' + (s.must === 1 ? 'anchor' : 'anchors') + ' finished');
+  lines.push('• ' + s.bonus + ' bonus ' + (s.bonus === 1 ? 'win' : 'wins'));
+  lines.push('• Energy mood: Low ' + s.energy.low + ' · Okay ' + s.energy.okay + ' · High ' + s.energy.high);
+  lines.push(recapEnergyLine(s.energy));
+  if(s.highlights.length){
+    lines.push('');
+    lines.push('Highlights:');
+    s.highlights.forEach(function(w){
+      lines.push('- ' + w.text + (w.isMustDo ? ' (Must-do)' : (w.isBonus ? ' (bonus)' : '')));
+    });
+  }
+  lines.push('');
+  lines.push('CalmPocket · One Screen');
+  return lines.join('\n');
+}
+function fallbackCopyText(text){
+  try {
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed';
+    ta.style.top = '-1000px';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    var ok = document.execCommand('copy');
+    document.body.removeChild(ta);
+    return ok;
+  } catch(e){ return false; }
+}
+function copyRecap(){
+  var text = recapCopyText();
+  if(!text) return;
+  var done = function(){
+    showToast('Recap copied — share it if you like.');
+    announce('Recap text copied.');
+  };
+  var failed = function(){
+    if(fallbackCopyText(text)){ done(); return; }
+    showToast("Couldn't reach the clipboard on this browser — nothing is lost.");
+  };
+  try {
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(done, failed);
+      return;
+    }
+  } catch(e){}
+  failed();
+}
+function openRecap(monthKey){
+  ui.recapMonth = monthKey || currentMonthKey();
+  ui.recapOpen = true;
+  renderRecap();
+  openOverlay('recapOverlay', '#recapSheet');
+}
+function closeRecap(){
+  ui.recapOpen = false;
+  closeOverlay('recapOverlay');
+  render();
+}
+
+function openDrawer(){ updateDrawer(); openOverlay('drawerOverlay', '#drawer'); }
+function closeDrawer(){ closeOverlay('drawerOverlay'); }
+
+/* ============================================================
+   Toast
+   ============================================================ */
+var toastTimer = null;
+function showToast(msg, actions, ms){
+  var el = $('#toast');
+  // While the menu drawer is open, its inline status line carries the feedback.
+  if(!$('#drawerOverlay').hidden && !(actions && actions.length)) return;
+  var overSheet = !$('#resetOverlay').hidden || !$('#askOverlay').hidden || !$('#recapOverlay').hidden;
+  el.classList.toggle('toast-top', overSheet);
+  el.innerHTML = '';
+  var span = document.createElement('span');
+  span.textContent = msg;
+  el.appendChild(span);
+  (actions || []).forEach(function(a){
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'toast-act';
+    b.textContent = a.label;
+    b.addEventListener('click', function(){ hideToast(); a.fn(); }, { once: true });
+    el.appendChild(b);
+  });
+  el.hidden = false;
+  requestAnimationFrame(function(){ el.classList.add('show'); });
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(hideToast, ms || 4600);
+}
+function hideToast(){
+  var el = $('#toast');
+  el.classList.remove('show');
+  clearTimeout(toastTimer);
+  setTimeout(function(){ if(!el.classList.contains('show')) el.hidden = true; }, 220);
+}
+
+/* ============================================================
+   Sparkles (confetti-lite, CSS only)
+   ============================================================ */
+function sparkle(el){
+  if(!el || reduceMotion()) return;
+  var colors = ['#9DBB96', '#B7A8E8', '#D6B5DE', '#F0D9A8', '#FFFFFF'];
+  for(var i = 0; i < 8; i++){
+    var s = document.createElement('span');
+    s.className = 'spark';
+    var ang = (Math.PI * 2) * (i / 8) + Math.random() * 0.6;
+    var dist = 32 + Math.random() * 40;
+    s.style.setProperty('--dx', (Math.cos(ang) * dist).toFixed(1) + 'px');
+    s.style.setProperty('--dy', (Math.sin(ang) * dist * 0.8 - 16).toFixed(1) + 'px');
+    s.style.background = colors[i % colors.length];
+    s.style.animationDelay = Math.round(Math.random() * 90) + 'ms';
+    el.appendChild(s);
+    (function(node){ setTimeout(function(){ node.remove(); }, 1150); })(s);
+  }
+}
+
+/* ============================================================
+   Gentle cheer (rotating micro-copy + floating dots)
+   ============================================================ */
+var cheerIndex = 0;
+var cheerTimer = null;
+function nextCheerCopy(){
+  var c = CHEER_COPY[cheerIndex % CHEER_COPY.length];
+  cheerIndex++;
+  return c;
+}
+function cheer(copyText){
+  var el = $('#cheer');
+  if(!el) return;
+  el.innerHTML = '';
+  var star = document.createElement('span');
+  star.className = 'cheer-star';
+  star.innerHTML = ICON.spark;
+  el.appendChild(star);
+  var txt = document.createElement('span');
+  txt.textContent = copyText;
+  el.appendChild(txt);
+  if(!reduceMotion()){
+    var cols = ['var(--sage)', 'var(--lav)', 'var(--amber)', 'var(--lilac-ink)'];
+    for(var i = 0; i < 6; i++){
+      var d = document.createElement('span');
+      d.className = 'cheer-dot';
+      var ang = (Math.PI * 2) * (i / 6) + Math.random() * 0.4;
+      var dist = 26 + Math.random() * 30;
+      d.style.left = '50%';
+      d.style.top = '50%';
+      d.style.setProperty('--dx', (Math.cos(ang) * dist).toFixed(1) + 'px');
+      d.style.setProperty('--dy', (Math.sin(ang) * dist * 0.6 - 14).toFixed(1) + 'px');
+      d.style.background = cols[i % cols.length];
+      d.style.animationDelay = Math.round(Math.random() * 70) + 'ms';
+      el.appendChild(d);
+      (function(n){ setTimeout(function(){ if(n.parentNode) n.parentNode.removeChild(n); }, 1000); })(d);
+    }
+  }
+  el.classList.remove('show');
+  void el.offsetWidth;
+  el.classList.add('show');
+  clearTimeout(cheerTimer);
+  cheerTimer = setTimeout(function(){ el.classList.remove('show'); }, 2600);
+  var wc = $('#winsCount');
+  if(wc && !wc.hidden){
+    wc.classList.remove('pulse');
+    void wc.offsetWidth;
+    wc.classList.add('pulse');
+  }
+}
+
+/* ============================================================
+   Actions: tasks
+   ============================================================ */
+function focusEl(id){
+  var el = document.getElementById(id);
+  if(!el) return;
+  try { el.focus({ preventScroll: false }); } catch(e){ el.focus(); }
+  if(el.setSelectionRange && typeof el.value === 'string'){
+    try { el.setSelectionRange(el.value.length, el.value.length); } catch(e){}
+  }
+}
+
+function submitAddTask(){
+  var text = ui.draftText.trim();
+  var step = ui.draftStep.trim();
+  if(!text){
+    focusEl('composer-text');
+    return;
+  }
+  if(activeTasks().length >= capacity()){
+    openAskFull(text, step);
+    return;
+  }
+  state.tasks.push({
+    id: uid(),
+    text: text.slice(0, 120),
+    step: step.slice(0, 90),
+    done: false,
+    pinned: false,
+    createdAt: Date.now(),
+    sample: false
+  });
+  ui.composerSlot = null;
+  ui.draftText = '';
+  ui.draftStep = '';
+  save();
+  render();
+  announce('Added: ' + text.slice(0, 120));
+}
+
+function addWinEntry(text, step, opts){
+  opts = opts || {};
+  state.wins.unshift({
+    id: uid(),
+    text: String(text || '').trim().slice(0, 120),
+    step: String(step || '').trim().slice(0, 90),
+    ts: Date.now(),
+    isMustDo: !!opts.isMustDo,
+    isBonus: !!opts.isBonus,
+    energyLevel: sanitizeEnergy(state.energy),
+    sample: false,
+    taskId: opts.taskId || ''
+  });
+}
+
+function markDone(id, viaTimer){
+  var t = state.tasks.find(function(x){ return x.id === id; });
+  if(!t || t.done) return;
+  if(timer.taskId === id) stopTimer();
+  t.done = true;
+  addWinEntry(t.text, t.step, { isMustDo: !!t.pinned, isBonus: false, taskId: t.id });
+  save();
+  render();
+  var row = document.querySelector('.done-row[data-id="' + id + '"]');
+  if(row) sparkle(row);
+  var copy = nextCheerCopy();
+  cheer(copy);
+  announce('Done: ' + t.text + '. ' + copy);
+}
+
+function unDoneTask(t){
+  if(t.pinned && activeTasks().some(function(x){ return x.pinned; })) t.pinned = false;
+  t.done = false;
+  // A completion that is taken back should not stay in Tiny Wins.
+  for(var i = 0; i < state.wins.length; i++){
+    if(state.wins[i].taskId && state.wins[i].taskId === t.id){ state.wins.splice(i, 1); break; }
+  }
+  save();
+  render();
+}
+
+function toggleDone(id){
+  var t = state.tasks.find(function(x){ return x.id === id; });
+  if(!t) return;
+  if(t.done){
+    if(activeTasks().length >= capacity()){
+      showToast(fullGuardToast());
+      return;
+    }
+    unDoneTask(t);
+    return;
+  }
+  markDone(id, false);
+}
+
+function undoDone(id){
+  var t = state.tasks.find(function(x){ return x.id === id; });
+  if(!t || !t.done) return;
+  if(activeTasks().length >= capacity()){
+    showToast(fullGuardToast());
+    return;
+  }
+  unDoneTask(t);
+}
+
+function togglePin(id){
+  var t = state.tasks.find(function(x){ return x.id === id; });
+  if(!t || t.done) return;
+  if(t.pinned){
+    t.pinned = false;
+    save();
+    render();
+    showToast("Unpinned. Still here as a regular priority.");
+    announce('Unpinned Must-do: ' + t.text);
+    return;
+  }
+  var prev = null;
+  state.tasks.forEach(function(x){ if(x.pinned && !x.done && x.id !== id) prev = x; });
+  var prevId = prev ? prev.id : null;
+  if(prev) prev.pinned = false;
+  t.pinned = true;
+  save();
+  render();
+  if(prev){
+    showToast('Must-do moved here. “' + prev.text + '” is just a priority again.', [
+      { label: 'Undo', fn: function(){
+          t.pinned = false;
+          var p2 = state.tasks.find(function(x){ return x.id === prevId; });
+          if(p2) p2.pinned = true;
+          save(); render();
+        } }
+    ]);
+  } else {
+    showToast('Pinned as today’s Must-do.');
+  }
+  announce('Pinned as Must-do: ' + t.text);
+}
+
+function removeTask(id){
+  var t = state.tasks.find(function(x){ return x.id === id; });
+  if(!t) return;
+  if(t.pinned && !t.done){
+    showToast('Your Must-do. Remove it anyway?', [
+      { label: 'Keep', fn: function(){ announce('Must-do kept.'); } },
+      { label: 'Remove', fn: function(){ doRemoveTask(id); } }
+    ]);
+    return;
+  }
+  doRemoveTask(id);
+}
+
+function doRemoveTask(id){
+  var idx = state.tasks.findIndex(function(x){ return x.id === id; });
+  if(idx < 0) return;
+  var removed = state.tasks.splice(idx, 1)[0];
+  if(timer.taskId === id) stopTimer();
+  save();
+  render();
+  showToast('Removed from Today', [
+    { label: 'Undo', fn: function(){
+        if(removed.done || activeTasks().length < capacity()){
+          if(!removed.done && removed.pinned && activeTasks().some(function(x){ return x.pinned; })) removed.pinned = false;
+          state.tasks.splice(Math.min(idx, state.tasks.length), 0, removed);
+          save(); render();
+        } else {
+          showToast(fullGuardToast() + ' It was not restored.');
+        }
+      } },
+    { label: 'Park instead', fn: function(){
+        state.parking.unshift({ id: uid(), text: removed.text, createdAt: Date.now(), sample: false });
+        save(); render();
+        showToast('Moved to Parking Lot');
+      } }
+  ]);
+}
+
+/* ============================================================
+   Actions: parking
+   ============================================================ */
+function submitPark(){
+  var input = $('#parkInput');
+  var text = input.value.trim();
+  if(!text){ input.focus(); return; }
+  state.parking.unshift({ id: uid(), text: text.slice(0, 120), createdAt: Date.now(), sample: false });
+  input.value = '';
+  save();
+  render();
+  announce('Parked: ' + text.slice(0, 120));
+}
+
+function promotePark(id){
+  var idx = state.parking.findIndex(function(p){ return p.id === id; });
+  if(idx < 0) return;
+  if(activeTasks().length >= capacity()){
+    showToast(fullGuardToast());
+    return;
+  }
+  var p = state.parking.splice(idx, 1)[0];
+  state.tasks.push({ id: uid(), text: p.text, step: '', done: false, pinned: false, createdAt: Date.now(), sample: false });
+  save();
+  render();
+  showToast('Moved to Today');
+  announce('Moved to Today: ' + p.text);
+}
+
+function removePark(id){
+  var idx = state.parking.findIndex(function(p){ return p.id === id; });
+  if(idx < 0) return;
+  var removed = state.parking.splice(idx, 1)[0];
+  save();
+  render();
+  showToast('Removed from Parking Lot', [
+    { label: 'Undo', fn: function(){
+        state.parking.splice(Math.min(idx, state.parking.length), 0, removed);
+        save(); render();
+      } }
+  ]);
+}
+
+/* ============================================================
+   Actions: samples / fresh start / reset
+   ============================================================ */
+function clearSamples(){
+  var hadTimerTask = timer.taskId && !state.tasks.some(function(t){ return t.id === timer.taskId && !t.sample; });
+  state.tasks = state.tasks.filter(function(t){ return !t.sample; });
+  state.parking = state.parking.filter(function(p){ return !p.sample; });
+  state.wins = state.wins.filter(function(w){ return !w.sample; });
+  if(hadTimerTask) stopTimer();
+  state.samples = false;
+  save();
+  if(activeTasks().length === 0) ui.composerSlot = 1;
+  render();
+  if(ui.composerSlot === 1) focusEl('composer-text');
+  showToast("Fresh page. It's yours now.");
+  announce('Samples cleared. A fresh page.');
+}
+
+function freshStart(){
+  var unfinished = state.tasks.filter(function(t){ return !t.done; });
+  if(unfinished.length){
+    var carry = unfinished.map(function(t){
+      return { id: uid(), text: t.text, step: t.step, pinned: !!t.pinned, createdAt: t.createdAt || Date.now() };
+    });
+    state.pending = state.pending.concat(carry);
+    dedupePins(state.pending);
+    state.tasks = [];
+    stopTimer();
+    ui.resetConfirm = false;
+    ui.blockedResetId = null;
+    ui.confirmLetGoId = null;
+    save();
+    openReset();
+    render();
+    return;
+  }
+  if(state.tasks.length){
+    // all done — confirm the clean page
+    ui.resetConfirm = true;
+    ui.blockedResetId = null;
+    openReset();
+    return;
+  }
+  if(state.pending.length){
+    ui.resetConfirm = false;
+    openReset();
+    return;
+  }
+  showToast("Today's page is already fresh.");
+}
+
+function resetBring(id){
+  var idx = state.pending.findIndex(function(p){ return p.id === id; });
+  if(idx < 0) return;
+  if(activeTasks().length >= capacity()){
+    ui.blockedResetId = id;
+    ui.confirmLetGoId = null;
+    renderReset();
+    return;
+  }
+  var p = state.pending.splice(idx, 1)[0];
+  if(p.pinned){
+    state.tasks.forEach(function(t){ if(!t.done) t.pinned = false; });
+  }
+  state.tasks.push({ id: uid(), text: p.text, step: p.step || '', pinned: !!p.pinned, done: false, createdAt: Date.now(), sample: false });
+  ui.blockedResetId = null;
+  ui.confirmLetGoId = null;
+  save();
+  render();
+  showToast('Back on Today');
+  announce('Brought back to Today: ' + p.text);
+}
+function resetPark(id){
+  var idx = state.pending.findIndex(function(p){ return p.id === id; });
+  if(idx < 0) return;
+  var p = state.pending.splice(idx, 1)[0];
+  state.parking.unshift({ id: uid(), text: p.text, createdAt: Date.now(), sample: false });
+  ui.blockedResetId = null;
+  ui.confirmLetGoId = null;
+  save();
+  render();
+  showToast('Parked for later');
+}
+function resetLetGo(id){
+  var p = state.pending.find(function(x){ return x.id === id; });
+  if(!p) return;
+  if(p.pinned && ui.confirmLetGoId !== id){
+    ui.confirmLetGoId = id;
+    ui.blockedResetId = null;
+    renderReset();
+    announce('This was your Must-do. Keep it for today or really let it go?');
+    return;
+  }
+  resetLetGoNow(id);
+}
+function resetLetGoNow(id){
+  var idx = state.pending.findIndex(function(x){ return x.id === id; });
+  if(idx < 0) return;
+  state.pending.splice(idx, 1);
+  ui.blockedResetId = null;
+  ui.confirmLetGoId = null;
+  save();
+  render();
+  showToast("Let go. That's okay.");
+}
+function resetConfirmClear(){
+  state.tasks = [];
+  ui.resetConfirm = false;
+  ui.confirmLetGoId = null;
+  save();
+  render();
+  announce('Fresh page.');
+}
+
+/* ============================================================
+   Actions: energy battery, Tiny Wins, Monthly Recap
+   ============================================================ */
+function setEnergy(level){
+  if(!ENERGY[level] || level === state.energy) return;
+  var snapshot = JSON.stringify({ energy: state.energy, tasks: state.tasks, parking: state.parking });
+  state.energy = level;
+  var cap = capacity();
+  if(ui.composerSlot && ui.composerSlot > cap) ui.composerSlot = null;
+  var active = activeTasks();
+  var moved = [];
+  if(active.length > cap){
+    var keep = pickKeep(active, cap);
+    moved = active.filter(function(t){ return keep.indexOf(t) < 0; });
+    state.tasks = state.tasks.filter(function(t){ return t.done || keep.indexOf(t) >= 0; });
+    var parked = moved.map(function(t){
+      return { id: uid(), text: t.text, createdAt: Date.now(), sample: false };
+    });
+    state.parking = parked.concat(state.parking);
+  }
+  save();
+  render();
+  announce(ENERGY_LABEL[level] + ' battery. ' + ENERGY_NOTE[level]);
+  if(moved.length){
+    var msg = moved.length === 1
+      ? 'Tucked 1 task into Parking Lot for today. You can bring it back anytime.'
+      : 'Tucked ' + moved.length + ' tasks into Parking Lot for today. You can bring them back anytime.';
+    showToast(msg, [
+      { label: 'Undo', fn: function(){
+          try {
+            var snap = JSON.parse(snapshot);
+            state.energy = snap.energy;
+            state.tasks = snap.tasks;
+            state.parking = snap.parking;
+            save();
+            render();
+            showToast('Back to ' + ENERGY_LABEL[snap.energy] + ' battery.');
+          } catch(e){}
+        } }
+    ], 6200);
+  } else {
+    showToast(ENERGY_NOTE[level]);
+  }
+}
+
+function submitBonusWin(textValue){
+  var input = $('#winInput');
+  var text = String(textValue != null ? textValue : (input ? input.value : '')).trim();
+  if(!text){
+    if(input) input.focus();
+    return;
+  }
+  addWinEntry(text, '', { isBonus: true, isMustDo: false });
+  if(textValue == null && input) input.value = '';
+  save();
+  render();
+  var copy = nextCheerCopy();
+  cheer(copy);
+  var top = state.wins[0];
+  var row = top ? document.querySelector('.win-row[data-id="' + top.id + '"]') : null;
+  if(row) sparkle(row);
+  announce('Bonus win: ' + text.slice(0, 120) + '. ' + copy);
+}
+
+function removeWin(id){
+  var idx = state.wins.findIndex(function(w){ return w.id === id; });
+  if(idx < 0) return;
+  var removed = state.wins.splice(idx, 1)[0];
+  save();
+  render();
+  showToast('Win removed from the list', [
+    { label: 'Undo', fn: function(){
+        state.wins.splice(Math.min(idx, state.wins.length), 0, removed);
+        save(); render();
+      } }
+  ]);
+}
+
+/* ============================================================
+   Actions: drawer / backup / samples
+   ============================================================ */
+function setBackupStatus(msg){ $('#backupStatus').textContent = msg || ''; }
+
+function exportBackup(){
+  var payload = { app: 'onescreen-focus-planner', version: 2, exportedAt: new Date().toISOString(), state: state };
+  var name = 'onescreen-focus-backup-' + todayKey() + '.json';
+  try {
+    var blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement('a');
+    a.href = url;
+    a.download = name;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(function(){ URL.revokeObjectURL(url); }, 1500);
+    setBackupStatus('Backup saved: ' + name);
+    showToast('Backup saved');
+  } catch(e){
+    setBackupStatus('Could not create the backup on this browser.');
+  }
+}
+
+function buildImportState(raw){
+  var next = {
+    version: 2,
+    date: todayKey(),
+    energy: (raw.energy === 'low' || raw.energy === 'okay' || raw.energy === 'high') ? raw.energy : state.energy,
+    tasks: sanitizeTasks(raw.tasks),
+    parking: sanitizeParking(raw.parking),
+    pending: sanitizePending(raw.pending),
+    wins: sanitizeWins(raw.wins),
+    theme: (raw.theme === 'light' || raw.theme === 'dark' || raw.theme === 'auto') ? raw.theme : state.theme,
+    samples: !!raw.samples
+  };
+  dedupePins(next.tasks);
+  dedupePins(next.pending);
+  enforceCapacity(next);
+  return next;
+}
+
+function applyImport(){
+  if(!ui.importPending) return;
+  stopTimer();
+  state = ui.importPending;
+  ui.importPending = null;
+  ui.composerSlot = null;
+  ui.draftText = '';
+  ui.draftStep = '';
+  ui.confirmLetGoId = null;
+  ui.recapMonth = currentMonthKey();
+  save();
+  applyTheme();
+  render();
+  setBackupStatus('Backup restored — ' + activeTasks().length + ' on Today, ' + state.parking.length + ' parked, ' + state.wins.length + (state.wins.length === 1 ? ' win' : ' wins') + '.');
+  showToast('Backup restored. Welcome back.');
+}
+
+function applySampleDay(){
+  var keepTheme = state.theme;
+  var keepWins = state.wins.filter(function(w){ return !w.sample; });
+  stopTimer();
+  state = freshSampleState();
+  state.theme = keepTheme;
+  if(keepWins.length) state.wins = sanitizeWins(state.wins.concat(keepWins));
+  ui.composerSlot = null;
+  ui.draftText = '';
+  ui.draftStep = '';
+  ui.importPending = null;
+  ui.sampleConfirm = false;
+  ui.confirmLetGoId = null;
+  ui.recapMonth = currentMonthKey();
+  save();
+  applyTheme();
+  render();
+  closeDrawer();
+  showToast('Sample day loaded');
+}
+
+/* ============================================================
+   Event wiring
+   ============================================================ */
+document.addEventListener('click', function(e){
+  var el = e.target.closest ? e.target.closest('[data-act], [data-timer-act]') : null;
+  if(!el) return;
+
+  if(el.hasAttribute('data-timer-act')){
+    handleTimerAct(el);
+    return;
+  }
+
+  var act = el.dataset.act;
+  var id = el.dataset.id || null;
+  var slot = el.dataset.slot ? Number(el.dataset.slot) : null;
+
+  switch(act){
+    case 'open-composer':
+      if(slot){
+        ui.composerSlot = slot;
+        ui.draftText = '';
+        ui.draftStep = '';
+        render();
+        focusEl('composer-text');
+      }
+      break;
+    case 'cancel-composer':
+      ui.composerSlot = null;
+      ui.draftText = '';
+      ui.draftStep = '';
+      render();
+      break;
+    case 'toggle-done':
+      if(id) toggleDone(id);
+      break;
+    case 'undo-done':
+      if(id) undoDone(id);
+      break;
+    case 'remove-task':
+      if(id) removeTask(id);
+      break;
+    case 'toggle-pin':
+      if(id) togglePin(id);
+      break;
+    case 'set-energy':
+      setEnergy(el.dataset.energy);
+      break;
+    case 'timer-pill':
+      if(id){
+        if(timer.taskId === id && timer.panelFor === id && (timer.phase === 'running' || timer.phase === 'paused')){
+          toggleTimerPause();
+        } else {
+          startTimerFor(id, 2);
+        }
+      }
+      break;
+    case 'promote':
+      if(id) promotePark(id);
+      break;
+    case 'remove-park':
+      if(id) removePark(id);
+      break;
+    case 'toggle-park':
+      ui.parkOpen = !ui.parkOpen;
+      render();
+      break;
+    case 'toggle-wins':
+      ui.winsOpen = !ui.winsOpen;
+      render();
+      break;
+    case 'quick-win':
+      submitBonusWin(el.dataset.text || '');
+      break;
+    case 'remove-win':
+      if(id) removeWin(id);
+      break;
+    case 'open-recap':
+      openRecap();
+      break;
+    case 'close-recap':
+      closeRecap();
+      break;
+    case 'recap-prev':
+      ui.recapMonth = addMonth(ui.recapMonth, -1);
+      renderRecap();
+      break;
+    case 'recap-next':
+      if(ui.recapMonth < currentMonthKey()){
+        ui.recapMonth = addMonth(ui.recapMonth, 1);
+        renderRecap();
+      }
+      break;
+    case 'recap-copy':
+      copyRecap();
+      break;
+    case 'park-prompt':
+      ui.parkOpen = true;
+      render();
+      focusEl('parkInput');
+      break;
+    case 'clear-samples':
+      clearSamples();
+      break;
+    case 'review-pending':
+      ui.resetConfirm = false;
+      openReset();
+      break;
+    case 'fresh-start':
+      freshStart();
+      break;
+    case 'close-reset':
+      closeReset();
+      break;
+    case 'reset-confirm':
+      resetConfirmClear();
+      break;
+    case 'reset-bring':
+      if(id) resetBring(id);
+      break;
+    case 'reset-park':
+      if(id) resetPark(id);
+      break;
+    case 'reset-letgo':
+      if(id) resetLetGo(id);
+      break;
+    case 'reset-letgo-confirm':
+      if(id) resetLetGoNow(id);
+      break;
+    case 'reset-letgo-cancel':
+      ui.confirmLetGoId = null;
+      renderReset();
+      break;
+    case 'ask-park': {
+      var ov = $('#askOverlay');
+      var text = ov.dataset.text || '';
+      var step = ov.dataset.step || '';
+      if(text){
+        state.parking.unshift({ id: uid(), text: text.slice(0, 120), createdAt: Date.now(), sample: false });
+        ui.composerSlot = null;
+        ui.draftText = '';
+        ui.draftStep = '';
+        save();
+        render();
+        showToast('Moved to Parking Lot');
+      }
+      closeAsk();
+      break;
+    }
+    case 'ask-cancel':
+      closeAsk();
+      break;
+    case 'open-drawer':
+      openDrawer();
+      break;
+    case 'close-drawer':
+      closeDrawer();
+      break;
+    case 'set-theme':
+      state.theme = el.dataset.themeOpt;
+      save();
+      applyTheme();
+      updateDrawer();
+      announce('Appearance: ' + state.theme);
+      break;
+    case 'export':
+      exportBackup();
+      break;
+    case 'import-pick':
+      $('#importFile').click();
+      break;
+    case 'import-apply':
+      applyImport();
+      break;
+    case 'import-cancel':
+      ui.importPending = null;
+      setBackupStatus('Import cancelled.');
+      updateDrawer();
+      break;
+    case 'load-sample':
+      if(state.tasks.length || state.parking.length || state.pending.length){
+        ui.sampleConfirm = true;
+        updateDrawer();
+      } else {
+        applySampleDay();
+      }
+      break;
+    case 'sample-apply':
+      applySampleDay();
+      break;
+    case 'sample-cancel':
+      ui.sampleConfirm = false;
+      updateDrawer();
+      break;
+  }
+});
+
+function handleTimerAct(el){
+  var act = el.dataset.timerAct;
+  if(act === 'toggle'){
+    toggleTimerPause();
+  } else if(act === 'close'){
+    var wasRunning = timer.running;
+    stopTimer();
+    render();
+    if(wasRunning) announce('Timer stopped.');
+  } else if(act === 'set'){
+    var m = Number(el.dataset.min) || 2;
+    if(timer.taskId) startTimerFor(timer.taskId, m);
+  } else if(act === 'more'){
+    if(timer.taskId) startTimerFor(timer.taskId, Math.round(timer.totalMs / 60000));
+  } else if(act === 'done-task'){
+    var id = el.dataset.id || timer.taskId;
+    if(id) markDone(id, true);
+  }
+}
+
+document.addEventListener('submit', function(e){
+  var f = e.target.closest ? e.target.closest('form') : null;
+  if(!f) return;
+  if(f.dataset.form === 'add-task'){
+    e.preventDefault();
+    submitAddTask();
+  } else if(f.id === 'parkForm'){
+    e.preventDefault();
+    submitPark();
+  } else if(f.id === 'winsForm'){
+    e.preventDefault();
+    submitBonusWin();
+  }
+});
+
+document.addEventListener('input', function(e){
+  var t = e.target;
+  if(t.id === 'composer-text') ui.draftText = t.value;
+  else if(t.id === 'composer-step') ui.draftStep = t.value;
+});
+
+$('#importFile').addEventListener('change', function(e){
+  var file = e.target.files && e.target.files[0];
+  e.target.value = '';
+  if(!file) return;
+  var reader = new FileReader();
+  reader.onload = function(){
+    try {
+      var parsed = JSON.parse(String(reader.result));
+      var raw = (parsed && parsed.state) ? parsed.state : parsed;
+      if(!raw || typeof raw !== 'object' || (!Array.isArray(raw.tasks) && !Array.isArray(raw.parking))){
+        throw new Error('shape');
+      }
+      ui.importPending = buildImportState(raw);
+      setBackupStatus('');
+    } catch(err){
+      ui.importPending = null;
+      setBackupStatus("That file doesn't look like a One-Screen backup. Nothing was changed.");
+    }
+    updateDrawer();
+  };
+  reader.onerror = function(){
+    ui.importPending = null;
+    setBackupStatus('Could not read that file.');
+    updateDrawer();
+  };
+  reader.readAsText(file);
+});
+
+/* Backdrop click closes the top-most overlay */
+$('#resetOverlay').addEventListener('click', function(e){ if(e.target === this) closeReset(); });
+$('#askOverlay').addEventListener('click', function(e){ if(e.target === this) closeAsk(); });
+$('#recapOverlay').addEventListener('click', function(e){ if(e.target === this) closeRecap(); });
+$('#drawerOverlay').addEventListener('click', function(e){ if(e.target === this) closeDrawer(); });
+
+/* Keyboard: Escape + simple focus trap */
+document.addEventListener('keydown', function(e){
+  if(e.key === 'Escape' || e.key === 'Esc'){
+    if(!$('#askOverlay').hidden) closeAsk();
+    else if(!$('#resetOverlay').hidden) closeReset();
+    else if(!$('#recapOverlay').hidden) closeRecap();
+    else if(!$('#drawerOverlay').hidden) closeDrawer();
+    return;
+  }
+  if(e.key === 'Tab'){
+    var ov = !$('#askOverlay').hidden ? $('#askOverlay')
+           : !$('#resetOverlay').hidden ? $('#resetOverlay')
+           : !$('#recapOverlay').hidden ? $('#recapOverlay')
+           : !$('#drawerOverlay').hidden ? $('#drawerOverlay') : null;
+    if(!ov) return;
+    var items = $$('button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])', ov).filter(function(node){
+      return !node.disabled && !node.hidden && node.offsetParent !== null;
+    });
+    if(!items.length) return;
+    var first = items[0], last = items[items.length - 1];
+    if(e.shiftKey && (document.activeElement === first || document.activeElement === ov.querySelector('[tabindex="-1"]'))){
+      e.preventDefault();
+      last.focus();
+    } else if(!e.shiftKey && document.activeElement === last){
+      e.preventDefault();
+      first.focus();
+    }
+  }
+});
+
+/* Day rollover while the page stays open */
+function checkRollover(){
+  var tk = todayKey();
+  if(state.date === tk) return;
+  state.date = tk;
+  var unfinished = state.tasks.filter(function(t){ return !t.done; });
+  if(unfinished.length){
+    var carry = unfinished.map(function(t){
+      return { id: uid(), text: t.text, step: t.step, pinned: !!t.pinned, createdAt: t.createdAt || Date.now() };
+    });
+    state.pending = carry.concat(state.pending);
+    dedupePins(state.pending);
+  }
+  state.tasks = [];
+  stopTimer();
+  save();
+  if(state.pending.length){
+    ui.resetConfirm = false;
+    openReset();
+    render();
+  } else {
+    render();
+    showToast('A new day. Fresh page.');
+  }
+}
+setInterval(checkRollover, 30000);
+document.addEventListener('visibilitychange', function(){
+  if(document.visibilityState === 'visible'){
+    if(timer.running) tick();
+    checkRollover();
+  }
+});
+
+/* ============================================================
+   Boot
+   ============================================================ */
+applyTheme();
+save();
+render();
+
+if(state.pending.length){
+  ui.resetConfirm = false;
+  setTimeout(function(){ openReset(); }, 200);
+}
+})();
+</script>
+<script>
+/* PWA: offline cache (skipped on file:// so the file still opens directly with zero errors). */
+if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
+  window.addEventListener('load', function() {
+    navigator.serviceWorker.register('./sw.js').catch(function() {});
+  });
+}
+</script>
+</body>
+</html>
